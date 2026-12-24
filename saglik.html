@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sağlık Portalı - Yaşamın İçinden</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>🏥 Sağlık Portalı</h1><a href="index.html">← Ana Sayfaya Dön</a></header>
+  <div class="container">
+    <div class="box">
+      <p style="color:#f59e0b;font-size:0.85rem;">⚠️ Bu bilgiler genel bilgilendirme amaçlıdır. İlaç kullanımı için mutlaka doktorunuza danışın.</p>
+      <input type="text" id="hastalikAra" placeholder="Şikayet veya hastalık yazın (Örn: baş ağrısı, öksürük, mide, diş, göz)">
+      <button onclick="saglikBul()">Poliklinik ve Bilgi Göster</button>
+      <div id="saglikSonuc" class="result-box" style="display:none;"></div>
+    </div>
+  </div>
+  <script>
+    const saglik = {
+      "baş ağrısı": { bolum: "Dahiliye veya Nöroloji", bilgi: "Bol su için ve dinlenin. Sık tekrarlıyorsa hekime başvurun." },
+      "öksürük": { bolum: "Göğüs Hastalıkları veya Dahiliye", bilgi: "Ilık içecekler boğazı yumuşatır. İlaç ve şuruplar doktor kontrolünde alınmalıdır." },
+      "mide": { bolum: "Gastroenteroloji veya Dahiliye", bilgi: "Baharatlı ve yağlı gıdalardan kaçının. Mide koruyucu ilaçlar hekim reçetesiyle kullanılmalıdır." },
+      "diş": { bolum: "Diş Hekimliği (Ağız ve Diş Sağlığı)", bilgi: "Ağrı kesici kullanımı geçicidir; enfeksiyon riski için diş hekimine görünün." },
+      "göz": { bolum: "Göz Hastalıkları", bilgi: "Ekran molası verin. Damla ve merhemler doktor muayenesi sonrası kullanılmalıdır." }
+    };
+    function saglikBul() {
+      const q = document.getElementById('hastalikAra').value.toLowerCase('tr-TR');
+      const d = document.getElementById('saglikSonuc');
+      d.style.display = 'block';
+      for (const k in saglik) {
+        if (q.includes(k)) {
+          d.innerHTML = `<h4>Önerilen Poliklinik: ${saglik[k].bolum}</h4><p>${saglik[k].bilgi}</p>`;
+          return;
+        }
+      }
+      d.innerHTML = `<h4>Önerilen Poliklinik: Dahiliye (İç Hastalıkları)</h4><p>Belirtileriniz için aile hekiminize veya dahiliye polikliniğine başvurabilirsiniz.</p>`;
+    }
+  </script>
+</body>
+</html>

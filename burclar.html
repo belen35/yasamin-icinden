@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Günlük Burç Yorumları - Yaşamın İçinden</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>♈ Günlük Burç Yorumları</h1><a href="index.html">← Ana Sayfaya Dön</a></header>
+  <div class="container">
+    <div class="box">
+      <input type="text" id="burcAra" placeholder="Burcunuzu yazın (Örn: Koç, Boğa, Aslan)..." oninput="burcFiltrele()">
+      <div id="burcListesi" class="grid" style="margin-top:15px;"></div>
+      <div id="burcDetay" class="result-box" style="display:none;"></div>
+    </div>
+  </div>
+  <script>
+    const burclar = {
+      "Koç": "Bugün enerjiniz yüksek. Ertelediğiniz işleri hızla halledebilir, güzel bir haber alabilirsiniz.",
+      "Boğa": "Maddi konularda dengeli davranmanız gereken bir gün. Aile içi sohbetler size iyi gelecek.",
+      "İkizler": "İletişim trafiğiniz artıyor. Yeni fikirler üretebilir, sevdiğiniz biriyle keyifli vakit geçirebilirsiniz.",
+      "Yengeç": "Duygusal olarak kendinizi güvende hissetmek isteyeceksiniz. Evinizle ilgilenmek sizi rahatlatacak.",
+      "Aslan": "Özgüveninizle dikkat çekiyorsunuz. Sosyal çevrenizden güzel destekler alabilirsiniz.",
+      "Başak": "Detaylara olan dikkatiniz sayesinde önemli bir hatayı önleyebilirsiniz. Sağlığınıza özen gösterin.",
+      "Terazi": "Uyum ve denge arayışınız ön planda. Ortaklı işlerde veya ikili ilişkilerde olumlu gelişmeler var.",
+      "Akrep": "Sezgileriniz oldukça güçlü. İç sesinize güvenin ve acele kararlar almaktan kaçının.",
+      "Yay": "Yeni yerler görmek ve yeni bilgiler öğrenmek için harika bir gün. Keyifli sürprizler kapıda.",
+      "Oğlak": "Sorumluluklarınız artabilir ama disiplinli yapınızla her şeyin üstesinden kolayca geleceksiniz.",
+      "Kova": "Özgün fikirlerinizle fark yaratacaksınız. Teknoloji ve yeniliklerle ilgili konular ilginizi çekebilir.",
+      "Balık": "Hayal gücünüz ve yaratıcılığınız zirvede. Sanatsal veya dinlendirici aktivitelere zaman ayırın."
+    };
+    function burcFiltrele() {
+      const q = document.getElementById('burcAra').value.toLowerCase('tr-TR');
+      const list = document.getElementById('burcListesi');
+      list.innerHTML = '';
+      Object.keys(burclar).forEach(b => {
+        if (b.toLowerCase('tr-TR').includes(q)) {
+          const btn = document.createElement('button');
+          btn.className = 'card';
+          btn.innerText = b;
+          btn.onclick = () => {
+            const d = document.getElementById('burcDetay');
+            d.style.display = 'block';
+            d.innerHTML = `<h3>${b} Burcu Günlük Yorumu</h3><p>${burclar[b]}</p>`;
+          };
+          list.appendChild(btn);
+        }
+      });
+    }
+    burcFiltrele();
+  </script>
+</body>
+</html>

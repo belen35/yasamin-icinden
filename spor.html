@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spor - Yaşamın İçinden</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>⚽ Spor</h1><a href="index.html">← Ana Sayfaya Dön</a></header>
+  <div class="container">
+    <div class="box">
+      <button class="btn-small" onclick="tabAc('futbol')">⚽ Futbol</button>
+      <button class="btn-small" onclick="tabAc('basketbol')">🏀 Basketbol</button>
+      <button class="btn-small" onclick="tabAc('voleybol')">🏐 Voleybol</button>
+    </div>
+
+    <div id="futbol" class="box">
+      <h3>Futbol - Süper Lig Puan Durumu & Maçlar</h3>
+      <p>Canlı fikstür, maç sonuçları ve özetler için hızlı bağlantılar:</p>
+      <a href="https://www.tff.org/default.aspx?pageID=198" target="_blank"><button class="btn-small">TFF Puan Durumu</button></a>
+      <a href="https://www.beinsports.com.tr/mac-ozetleri-goller" target="_blank"><button class="btn-small">Maç Özetleri</button></a>
+      <a href="https://www.mackolik.com/canli-sonuclar" target="_blank"><button class="btn-small">Canlı Sonuçlar</button></a>
+    </div>
+
+    <div id="basketbol" class="box" style="display:none;">
+      <h3>Basketbol - BSL Fikstür & Puan Durumu</h3>
+      <a href="https://www.tbf.org.tr/ligler/bsl" target="_blank"><button class="btn-small">TBF Puan Durumu ve Fikstür</button></a>
+    </div>
+
+    <div id="voleybol" class="box" style="display:none;">
+      <h3>Voleybol - Sultanlar & Efeler Ligi</h3>
+      <a href="https://www.tvf.org.tr/" target="_blank"><button class="btn-small">TVF Fikstür ve Puan Durumu</button></a>
+    </div>
+  </div>
+  <script>
+    function tabAc(id) {
+      ['futbol','basketbol','voleybol'].forEach(t => document.getElementById(t).style.display = (t === id ? 'block' : 'none'));
+    }
+  </script>
+</body>
+</html>

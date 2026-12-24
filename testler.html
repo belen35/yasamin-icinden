@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Testler ve Quiz'ler - Yaşamın İçinden</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>🧠 Mini Testler ve Quiz'ler</h1><a href="index.html">← Ana Sayfaya Dön</a></header>
+  <div class="container">
+    <div class="box">
+      <h3>Genel Kültür Mini Quiz</h3>
+      <p id="soruMetni" style="margin:12px 0;font-weight:bold;"></p>
+      <div id="secenekler"></div>
+      <p id="quizSonuc" style="margin-top:10px;"></p>
+    </div>
+  </div>
+  <script>
+    const sorular = [
+      { s: "Türkiye'nin yüzölçümü en büyük ili hangisidir?", sec: ["Ankara", "Konya", "İzmir", "Erzurum"], dogru: 1 },
+      { s: "İstiklal Marşı'nın şairi kimdir?", sec: ["Mehmet Akif Ersoy", "Yahya Kemal", "Ziya Gökalp", "Namık Kemal"], dogru: 0 },
+      { s: "Güneş sistemindeki en büyük gezegen hangisidir?", sec: ["Mars", "Satürn", "Jüpiter", "Dünya"], dogru: 2 }
+    ];
+    let idx = 0, puan = 0;
+    function soruGoster() {
+      if (idx >= sorular.length) {
+        document.getElementById('soruMetni').innerText = `Test Bitti! Puanınız: ${puan} / ${sorular.length}`;
+        document.getElementById('secenekler').innerHTML = `<button onclick="idx=0;puan=0;soruGoster();">Tekrar Çöz</button>`;
+        return;
+      }
+      const q = sorular[idx];
+      document.getElementById('soruMetni').innerText = `${idx+1}. ${q.s}`;
+      const div = document.getElementById('secenekler');
+      div.innerHTML = '';
+      q.sec.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.innerText = opt;
+        b.onclick = () => { if (i === q.dogru) puan++; idx++; soruGoster(); };
+        div.appendChild(b);
+      });
+    }
+    soruGoster();
+  </script>
+</body>
+</html>

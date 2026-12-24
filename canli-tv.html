@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canlı TV İzle - Yaşamın İçinden</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>📺 Canlı TV İzle</h1><a href="index.html">← Ana Sayfaya Dön</a></header>
+  <div class="container">
+    <div class="grid" id="tvGrid"></div>
+  </div>
+  <script>
+    const kanallar = [
+      ["TRT 1","https://www.tabii.com/tr/watch/live/trt1"], ["Kanal D","https://www.kanald.com.tr/canli-yayin"],
+      ["Star TV","https://www.startv.com.tr/canli-yayin"], ["ATV","https://www.atv.com.tr/canli-yayin"],
+      ["Show TV","https://www.showtv.com.tr/canli-yayin"], ["NOW TV","https://www.nowtv.com.tr/canli-yayin"],
+      ["TV8","https://www.tv8.com.tr/canli-yayin"], ["360 TV","https://www.tv360.com.tr/canli-yayin"],
+      ["Kanal 7","https://www.kanal7.com/canli-izle"], ["Beyaz TV","https://www.beyaztv.com.tr/canli-yayin/"],
+      ["TV8,5","https://www.tv8bucuk.com/canli-yayin"], ["Teve2","https://www.teve2.com.tr/canli-yayin"],
+      ["NTV","https://www.ntv.com.tr/canli-yayin/ntv"], ["CNN Türk","https://www.cnnturk.com/canli-yayin"],
+      ["Habertürk","https://www.haberturk.com/canliyayin"], ["TRT Haber","https://www.tabii.com/tr/watch/live/trthaber"],
+      ["A Haber","https://www.ahaber.com.tr/video/canli-yayin"], ["Halk TV","https://halktv.com.tr/canli-yayin"],
+      ["Sözcü TV","https://www.szctv.com.tr/canli-yayin"], ["Haber Global","https://haberglobal.com.tr/canli-yayin"],
+      ["TGRT Haber","https://www.tgrthaber.com/canli-yayin"], ["TV100","https://www.tv100.com/canli-yayin"],
+      ["24 TV","https://www.yirmidort.tv/canli-yayin/"], ["Ülke TV","https://www.ulketv.com.tr/canli-yayin"],
+      ["Bloomberg HT","https://www.bloomberght.com/tv"], ["Ekotürk","https://www.ekoturk.com/canli-yayin/"],
+      ["TRT Spor","https://www.tabii.com/tr/watch/live/trtspor"], ["TRT Spor Yıldız","https://www.tabii.com/tr/watch/live/trtsporyildiz"],
+      ["A Spor","https://www.aspor.com.tr/webtv/canli-yayin"], ["Sports TV","https://www.sportstv.com.tr/canli-yayin/"],
+      ["TRT Belgesel","https://www.tabii.com/tr/watch/live/trtbelgesel"], ["DMAX","https://www.dmax.com.tr/canli-izle"],
+      ["TLC","https://www.tlctv.com.tr/canli-izle"], ["TRT Çocuk","https://www.tabii.com/tr/watch/live/trtcocuk"],
+      ["MinikaGO","https://www.minikago.com.tr/webtv/canli-yayin"], ["Minika Çocuk","https://www.minikacocuk.com.tr/webtv/canli-yayin"],
+      ["TRT Müzik","https://www.tabii.com/tr/watch/live/trtmuzik"], ["Kral Pop TV","https://www.kralmuzik.com.tr/tv/kral-pop-tv"],
+      ["Power Türk TV","https://www.powerapp.com.tr/tvs/powerturktv"], ["Dream Türk","https://www.dreamturk.com.tr/canli-yayin"],
+      ["TRT Avaz","https://www.tabii.com/tr/watch/live/trtavaz"], ["TRT Türk","https://www.tabii.com/tr/watch/live/trtturk"],
+      ["TRT World","https://www.tabii.com/tr/watch/live/trtworld"], ["TRT 2","https://www.tabii.com/tr/watch/live/trt2"],
+      ["A2","https://www.atv.com.tr/a2tv/canli-yayin"], ["Tele1","https://tele1.com.tr/canli-yayin/"],
+      ["Ulusal Kanal","https://www.ulusal.com.tr/canli-yayin"], ["Bengütürk","https://www.benguturk.com/canli-yayin"],
+      ["TVNET","https://www.tvnet.com.tr/canli-yayin"], ["Flash Haber","https://www.flashhabertv.com/canli-yayin"]
+    ];
+    const grid = document.getElementById('tvGrid');
+    kanallar.forEach(([ad, url]) => {
+      grid.innerHTML += `<a href="${url}" target="_blank" class="card">📺 ${ad}</a>`;
+    });
+  </script>
+</body>
+</html>

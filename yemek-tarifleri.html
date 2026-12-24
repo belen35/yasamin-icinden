@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yemek Tarifleri - Yaşamın İçinden</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>🍲 Yemek Tarifleri</h1><a href="index.html">← Ana Sayfaya Dön</a></header>
+  <div class="container">
+    <div class="box">
+      <input type="text" id="yemekAra" placeholder="Yemek adı yazın (Örn: Menemen, Karnıyarık, Mercimek Çorbası)">
+      <button onclick="tarifBul()">Tarifi Getir</button>
+      <div id="tarifSonuc" class="result-box" style="display:none;"></div>
+    </div>
+  </div>
+  <script>
+    const tarifler = {
+      "menemen": "Malzemeler: 3 domates, 2 yeşil biber, 2 yumurta, zeytinyağı, tuz. Biberleri kavurun, rendelenmiş domatesi ekleyip suyunu çekene kadar pişirin. Yumurtaları kırıp karıştırın.",
+      "mercimek çorbası": "1 su bardağı kırmızı mercimek, 1 soğan, 1 havuç, 1 patates, 5 su bardağı su. Hepsini haşlayıp blenderdan geçirin. Üzerine tereyağlı pul biber gezdirin.",
+      "karnıyarık": "Patlıcanları alacalı soyup kızartın. Kıymalı, soğanlı, salçalı iç harcı hazırlayın. Patlıcanların içini doldurup domates biberle fırında 20 dk pişirin.",
+      "pilav": "2 su bardağı pirinci ıslatın. Tereyağında kavurun, 3 su bardağı sıcak su ve tuz ekleyip kısık ateşte suyunu çekene kadar pişirin."
+    };
+    function tarifBul() {
+      const q = document.getElementById('yemekAra').value.toLowerCase('tr-TR').trim();
+      const d = document.getElementById('tarifSonuc');
+      d.style.display = 'block';
+      if (tarifler[q]) d.innerHTML = `<h3>${q.toUpperCase('tr-TR')}</h3><p>${tarifler[q]}</p>`;
+      else d.innerHTML = `<p>Bu yemek için hızlı arama:</p><a href="https://www.nefisyemektarifleri.com/ara/?s=${encodeURIComponent(q)}" target="_blank"><button>Nefis Yemek Tarifleri'nde Ara</button></a>`;
+    }
+  </script>
+</body>
+</html>

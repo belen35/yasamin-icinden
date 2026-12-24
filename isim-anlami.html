@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İsminin Anlamı Ne? - Yaşamın İçinden</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>📖 İsminin Anlamı Ne?</h1><a href="index.html">← Ana Sayfaya Dön</a></header>
+  <div class="container">
+    <div class="box">
+      <input type="text" id="isimInput" placeholder="Bir isim yazın (eski veya yeni)...">
+      <button onclick="isimAra()">Anlamını Bul</button>
+      <div id="isimSonuc" class="result-box" style="display:none;"></div>
+    </div>
+  </div>
+  <script>
+    const isimler = {
+      "osman": "Bir tür kuş veya yavru ejderha; ayrıca Osmanlı Devleti'nin kurucusu Osman Gazi'nin adı.",
+      "ahmet": "Çok övülmüş, beğenilmiş, methedilmiş.",
+      "mehmet": "Muhammed adının Türkçe telaffuzu; çok övülen.",
+      "ayşe": "Rahat ve huzur içinde yaşayan, bolluk içindeki.",
+      "fatma": "Sütten kesilmiş, kendini kötü alışkanlıklardan arındırmış.",
+      "zeynep": "Babasının süsü, kıymetli taşlar ve mücevher.",
+      "ali": "Yüce, yüksek, ulu, üstün.",
+      "defne": "Yaprakları kışın dökülmeyen, güzel kokulu ağaç.",
+      "eylül": "Sonbaharın ilk ayı.",
+      "kerem": "Asalet, soyluluk, cömertlik, iyilik."
+    };
+    function isimAra() {
+      const q = document.getElementById('isimInput').value.toLowerCase('tr-TR').trim();
+      const d = document.getElementById('isimSonuc');
+      d.style.display = 'block';
+      if (isimler[q]) d.innerHTML = `<h3>${q.toUpperCase('tr-TR')}</h3><p>${isimler[q]}</p>`;
+      else d.innerHTML = `<p>Veritabanında doğrudan bulunamadı, TDK Kişi Adları Sözlüğü'nde aramak için:</p><a href="https://sozluk.gov.tr/" target="_blank"><button>TDK Sözlükte Ara</button></a>`;
+    }
+  </script>
+</body>
+</html>

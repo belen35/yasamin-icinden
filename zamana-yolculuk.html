@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zamana Yolculuk - Yaşamın İçinden</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>⏳ Zamana Yolculuk</h1><a href="index.html">← Ana Sayfaya Dön</a></header>
+  <div class="container">
+    <div class="box">
+      <h3>🏙️ Şehirlerimiz (30 Yıl Önceki Halleri)</h3>
+      <input type="text" id="sehirAra" placeholder="Şehir adı yazın..." oninput="sehirListele()">
+      <div id="sehirSonuc" class="grid" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="box">
+      <h3>📻 Nostalji (30 Yıl Önce Günlük Hayat)</h3>
+      <div class="grid">
+        <a href="https://www.google.com/search?tbm=isch&q=90lar+eski+ev+aletleri" target="_blank" class="card">🏠 Eski Ev Aletleri</a>
+        <a href="https://www.google.com/search?tbm=isch&q=90lar+eski+mutfak+aletleri" target="_blank" class="card">🍳 Eski Mutfak Aletleri</a>
+        <a href="https://www.google.com/search?tbm=isch&q=90lar+eski+okul+gere%C3%A7leri" target="_blank" class="card">🎒 Eski Okul Gereçleri</a>
+        <a href="https://www.google.com/search?tbm=isch&q=90lar+eski+i%C5%9F+hayat%C4%B1+aletleri" target="_blank" class="card">💼 Eski İş Hayatı Araçları</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    const iller = ["Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya","Ankara","Antalya","Artvin","Aydın","Balıkesir","Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa","Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Edirne","Elazığ","Erzincan","Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkari","Hatay","Isparta","Mersin","İstanbul","İzmir","Kars","Kastamonu","Kayseri","Kırklareli","Kırşehir","Kocaeli","Konya","Kütahya","Malatya","Manisa","Kahramanmaraş","Mardin","Muğla","Muş","Nevşehir","Niğde","Ordu","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas","Tekirdağ","Tokat","Trabzon","Tunceli","Şanlıurfa","Uşak","Van","Yozgat","Zonguldak","Aksaray","Bayburt","Karaman","Kırıkkale","Batman","Şırnak","Bartın","Ardahan","Iğdır","Yalova","Karabük","Kilis","Osmaniye","Düzce"];
+    function sehirListele() {
+      const q = document.getElementById('sehirAra').value.toLowerCase('tr-TR');
+      const div = document.getElementById('sehirSonuc');
+      div.innerHTML = '';
+      iller.filter(il => il.toLowerCase('tr-TR').includes(q)).forEach(il => {
+        div.innerHTML += `<a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(il + ' 1990lar eski fotoğrafları')}" target="_blank" class="card">${il}</a>`;
+      });
+    }
+    sehirListele();
+  </script>
+</body>
+</html>

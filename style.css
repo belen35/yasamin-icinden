@@ -1,0 +1,31 @@
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --accent: #38bdf8;
+  --accent2: #f59e0b;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #334155;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 40px; }
+header { background: #0b1120; padding: 18px 15px; text-align: center; border-bottom: 2px solid var(--accent); position: sticky; top: 0; z-index: 100; }
+header h1 { font-size: 1.5rem; color: var(--accent); letter-spacing: 0.5px; }
+header a { color: var(--accent2); text-decoration: none; font-size: 0.9rem; display: inline-block; margin-top: 6px; }
+.container { max-width: 1000px; margin: 20px auto; padding: 0 15px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; text-decoration: none; color: var(--text); transition: transform 0.2s, border-color 0.2s; display: flex; flex-direction: column; justify-content: center; }
+.card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.card .icon { font-size: 2rem; margin-bottom: 8px; }
+.box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+input, select, textarea, button { width: 100%; padding: 12px; margin-top: 8px; border-radius: 8px; border: 1px solid var(--border); background: #0f172a; color: var(--text); font-size: 1rem; }
+button { background: var(--accent); color: #0f172a; font-weight: bold; cursor: pointer; border: none; transition: 0.2s; }
+button:hover { background: #7dd3fc; }
+.btn-small { width: auto; padding: 8px 14px; font-size: 0.9rem; display: inline-block; margin-right: 6px; margin-top: 6px; }
+.subtitle { color: var(--accent2); font-style: italic; margin-top: 4px; font-size: 0.95rem; }
+.result-box { background: #0b1120; border-left: 4px solid var(--accent); padding: 14px; margin-top: 12px; border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+th, td { border: 1px solid var(--border); padding: 8px; text-align: center; }
+th { background: #0b1120; color: var(--accent); }
+footer { max-width: 1000px; margin: 40px auto 0; padding: 20px 15px; border-top: 2px solid var(--border); }
+.note-item { background: #0b1120; padding: 10px; border-radius: 8px; margin-top: 8px; border: 1px solid var(--border); }

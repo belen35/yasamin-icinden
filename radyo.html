@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radyo - Yaşamın İçinden</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>📻 Canlı Radyo (22 İstasyon)</h1><a href="index.html">← Ana Sayfaya Dön</a></header>
+  <div class="container">
+    <div class="box">
+      <h3 id="calanRadyo">Bir radyo seçin...</h3>
+      <audio id="player" controls style="width:100%;margin-top:10px;"></audio>
+    </div>
+    <div class="grid" id="radyoListesi"></div>
+  </div>
+  <script>
+    const radyolar = [
+      { ad: "TRT FM", url: "https://radio-trtfm.live.trt.com.tr/master.m3u8" },
+      { ad: "TRT Türkü", url: "https://radio-trtturku.live.trt.com.tr/master.m3u8" },
+      { ad: "TRT Radyo 1", url: "https://radio-trtradyo1.live.trt.com.tr/master.m3u8" },
+      { ad: "Kral Pop", url: "https://ssldyg.radyotvonline.com/smil/smil:kralpop.smil/playlist.m3u8" },
+      { ad: "Kral FM", url: "https://ssldyg.radyotvonline.com/smil/smil:kralfm.smil/playlist.m3u8" },
+      { ad: "Power Türk", url: "https://live.powerapp.com.tr/powerturk/mpeg/icecast.audio" },
+      { ad: "Power FM", url: "https://live.powerapp.com.tr/powerfm/mpeg/icecast.audio" },
+      { ad: "Süper FM", url: "https://ssldyg.radyotvonline.com/smil/smil:superfm.smil/playlist.m3u8" },
+      { ad: "Metro FM", url: "https://ssldyg.radyotvonline.com/smil/smil:metrofm.smil/playlist.m3u8" },
+      { ad: "Joy Türk", url: "https://ssldyg.radyotvonline.com/smil/smil:joyturk.smil/playlist.m3u8" },
+      { ad: "Joy FM", url: "https://ssldyg.radyotvonline.com/smil/smil:joyfm.smil/playlist.m3u8" },
+      { ad: "Alem FM", url: "https://turkmedya.radyotvonline.com/alemfmaac" },
+      { ad: "Show Radyo", url: "https://windows.showradyo.com.tr/" },
+      { ad: "Radyo Viva", url: "https://www.radyoviva.com.tr/" },
+      { ad: "Best FM", url: "https://bestfm.radyotvonline.com/bestfmaac" },
+      { ad: "Radyo D", url: "https://radyo.duhnet.tv/ak_dtvh_radyod" },
+      { ad: "Slow Türk", url: "https://radyo.duhnet.tv/ak_dtvh_slowturk" },
+      { ad: "CNN Türk Radyo", url: "https://radyo.duhnet.tv/ak_dtvh_cnnturk" },
+      { ad: "Radyo 7", url: "https://moondigitaledge.radyotvonline.net/radyo7/playlist.m3u8" },
+      { ad: "Baba Radyo", url: "https://babaradyo.turkhosted.com/best/babaradyo.stream/playlist.m3u8" },
+      { ad: "Radyo Fenomen", url: "https://live.radyofenomen.com/fenomen/128/icecast.audio" },
+      { ad: "Virgin Radio Türkiye", url: "https://ssldyg.radyotvonline.com/smil/smil:virginradio.smil/playlist.m3u8" }
+    ];
+    const div = document.getElementById('radyoListesi');
+    radyolar.forEach(r => {
+      const btn = document.createElement('button');
+      btn.className = 'card';
+      btn.innerText = '📻 ' + r.ad;
+      btn.onclick = () => {
+        document.getElementById('calanRadyo').innerText = 'Çalan: ' + r.ad;
+        const p = document.getElementById('player');
+        p.src = r.url;
+        p.play().catch(() => alert(r.ad + ' yayını tarayıcınız tarafından doğrudan desteklenmiyor olabilir.'));
+      };
+      div.appendChild(btn);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oyunlar - Yaşamın İçinden</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>🎮 Oyunlar</h1><a href="index.html">← Ana Sayfaya Dön</a></header>
+  <div class="container">
+    <div class="grid">
+      <a href="https://www.playok.com/tr/tavla/" target="_blank" class="card"><div class="icon">🎲</div>Online Tavla</a>
+      <a href="https://www.playok.com/tr/okey/" target="_blank" class="card"><div class="icon">🀄</div>Online Okey</a>
+      <a href="https://www.miniclip.com/games/8-ball-pool-multiplayer/en/" target="_blank" class="card"><div class="icon">🎱</div>Online Bilardo</a>
+    </div>
+
+    <div class="box" style="margin-top:20px;">
+      <h3>🪢 Adam Asmaca</h3>
+      <p id="kelimeGorunum" style="font-size:1.5rem;letter-spacing:6px;margin:10px 0;"></p>
+      <p>Kalan Hak: <span id="hak">6</span></p>
+      <input type="text" id="harfInput" maxlength="1" placeholder="Bir harf tahmin et">
+      <button onclick="harfTahmin()">Tahmin Et</button>
+      <button onclick="adamAsmacaBaslat()" style="background:#f59e0b;">Yeni Kelime</button>
+      <p id="adamMesaj" style="margin-top:8px;"></p>
+    </div>
+
+    <div class="box">
+      <h3>🤔 Bil Bakalım (Sayı Tahmin 1-100)</h3>
+      <input type="number" id="sayiInput" placeholder="1 ile 100 arasında bir sayı girin">
+      <button onclick="sayiTahmin()">Kontrol Et</button>
+      <p id="sayiMesaj" style="margin-top:8px;"></p>
+    </div>
+  </div>
+  <script>
+    const kelimeler = ["İZMİR", "TÜRKİYE", "KARAOKEM", "BİLGİSAYAR", "TELEFON", "OTOMOBİL", "KAHVE"];
+    let secilen = "", tahminler = [], hak = 6;
+    function adamAsmacaBaslat() {
+      secilen = kelimeler[Math.floor(Math.random() * kelimeler.length)];
+      tahminler = []; hak = 6;
+      document.getElementById('adamMesaj').innerText = '';
+      guncelleAdam();
+    }
+    function guncelleAdam() {
+      document.getElementById('hak').innerText = hak;
+      document.getElementById('kelimeGorunum').innerText = secilen.split('').map(h => tahminler.includes(h) ? h : '_').join(' ');
+    }
+    function harfTahmin() {
+      const h = document.getElementById('harfInput').value.toUpperCase('tr-TR');
+      document.getElementById('harfInput').value = '';
+      if (!h || tahminler.includes(h) || hak <= 0) return;
+      tahminler.push(h);
+      if (!secilen.includes(h)) hak--;
+      guncelleAdam();
+      if (!document.getElementById('kelimeGorunum').innerText.includes('_')) document.getElementById('adamMesaj').innerText = '🎉 Tebrikler, bildiniz!';
+      else if (hak === 0) document.getElementById('adamMesaj').innerText = 'Kaybettiniz! Kelime: ' + secilen;
+    }
+    adamAsmacaBaslat();
+
+    let hedef = Math.floor(Math.random() * 100) + 1;
+    function sayiTahmin() {
+      const s = parseInt(document.getElementById('sayiInput').value);
+      const m = document.getElementById('sayiMesaj');
+      if (s === hedef) { m.innerText = '🎉 Harika! Doğru bildiniz! Yeni sayı tutuldu.'; hedef = Math.floor(Math.random() * 100) + 1; }
+      else if (s < hedef) m.innerText = 'Daha BÜYÜK bir sayı deneyin ↑';
+      else m.innerText = 'Daha KÜÇÜK bir sayı deneyin ↓';
+    }
+  </script>
+</body>
+</html>

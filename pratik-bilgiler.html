@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pratik Bilgiler - Yaşamın İçinden</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🔧 Pratik Bilgiler (Tamir, Bakım Onarım)</h1>
+    <p class="subtitle">(ben bitti demeden bitmez 😉😉)</p>
+    <a href="index.html">← Ana Sayfaya Dön</a>
+  </header>
+  <div class="container" id="icerik"></div>
+  <script>
+    const kategoriler = [
+      { id: "tel", ad: "📱 Cep Telefonu Arıza Giderme", ornek: "Örn: şarj almıyor, donuyor, ses çıkmıyor" },
+      { id: "oto", ad: "🚗 Araba Arıza ve Tamir Yolları", ornek: "Örn: akü, start stop, fren, hararet, lastik" },
+      { id: "bulasik", ad: "🍽️ Bulaşık Makinesi Tamiri", ornek: "Örn: su boşaltmıyor, temiz yıkamıyor, ısıtmıyor" },
+      { id: "camasir", ad: "🧺 Çamaşır Makinesi Tamiri", ornek: "Örn: sıkmıyor, su almıyor, ses yapıyor" },
+      { id: "buzdolabi", ad: "❄️ Buzdolabı Tamiri", ornek: "Örn: soğutmuyor, buzlanma, ses yapıyor" },
+      { id: "sac", ad: "💨 Saç Kurutma Makinesi Tamiri", ornek: "Örn: çalışmıyor, ısınmıyor, koku yapıyor" }
+    ];
+    const rehber = {
+      "şarj": "Şarj soketini kürdanla nazikçe temizleyin. Farklı bir kablo ve adaptör deneyin. Yine olmuyorsa şarj entegresi arızalı olabilir.",
+      "donuyor": "Güç + Ses Kısma tuşlarına 10 saniye basılı tutarak yeniden başlatın. Depolama alanını boşaltın.",
+      "akü": "Akü voltajını ölçün (en az 12.4V olmalı). Kutup başlarını temizleyin. Takviye veya şarj deneyin.",
+      "su boşaltmıyor": "Makinenin altındaki filtreyi söküp temizleyin. Tahliye hortumunda kıvrılma veya tıkanıklık olup olmadığını kontrol edin.",
+      "soğutmuyor": "Kapak lastiklerini kontrol edin, hava kaçırmasın. Termostat ayarını gözden geçirin ve arka ızgaradaki tozları temizleyin.",
+      "ısınmıyor": "Rezistans teli veya termik sigorta atmış olabilir. Arka hava giriş filtresini tozdan arındırın."
+    };
+    const cont = document.getElementById('icerik');
+    kategoriler.forEach(k => {
+      cont.innerHTML += `
+        <div class="box">
+          <h3>${k.ad}</h3>
+          <input type="text" id="in_${k.id}" placeholder="Arıza tanımını yazın (${k.ornek})">
+          <button onclick="cozumBul('${k.id}')">Tamir Yolunu Göster</button>
+          <div id="res_${k.id}" class="result-box" style="display:none;"></div>
+        </div>`;
+    });
+    function cozumBul(id) {
+      const q = document.getElementById('in_' + id).value.toLowerCase('tr-TR');
+      const r = document.getElementById('res_' + id);
+      r.style.display = 'block';
+      let cevap = "Önce cihazın elektrik/fiş bağlantısını ve sigortasını kontrol edin. Sorun devam ederse yazılı arıza kodunu araştırın veya yetkili servise başvurun.";
+      for (const anahtar in rehber) {
+        if (q.includes(anahtar)) { cevap = rehber[anahtar]; break; }
+      }
+      r.innerText = cevap;
+    }
+  </script>
+</body>
+</html>

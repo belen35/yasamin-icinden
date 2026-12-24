@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nöbetçi Eczaneler - Yaşamın İçinden</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>💊 Nöbetçi Eczaneler</h1><a href="index.html">← Ana Sayfaya Dön</a></header>
+  <div class="container">
+    <div class="box">
+      <input type="text" id="sehir" placeholder="Şehir (Örn: İzmir)">
+      <input type="text" id="ilce" placeholder="İlçe (Örn: Karabağlar)">
+      <button onclick="eczaneBul()">Nöbetçi Eczaneleri Göster & Navigasyon Aç</button>
+      <div id="eczaneSonuc" class="result-box" style="display:none;"></div>
+    </div>
+  </div>
+  <script>
+    function eczaneBul() {
+      const s = document.getElementById('sehir').value.trim() || 'İzmir';
+      const i = document.getElementById('ilce').value.trim() || 'Karabağlar';
+      const query = encodeURIComponent(`${s} ${i} nöbetçi eczane`);
+      const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${query}`;
+      const res = document.getElementById('eczaneSonuc');
+      res.style.display = 'block';
+      res.innerHTML = `
+        <h4>${s} / ${i} Nöbetçi Eczaneler</h4>
+        <p>Güncel nöbetçi eczane listesini ve harita üzerinde yol tarifini görmek için:</p>
+        <a href="${mapsUrl}" target="_blank"><button style="background:#22c55e;">🗺️ Haritada Aç ve Navigasyonu Başlat</button></a>
+      `;
+    }
+  </script>
+</body>
+</html>
