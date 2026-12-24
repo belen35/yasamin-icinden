@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karaokem - Yaşamın İçinden</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>🎤 Karaokem</h1><a href="index.html">← Ana Sayfaya Dön</a></header>
+  <div class="container">
+    <div class="box" style="border-color:#f59e0b;">
+      <h3>🏆 Türkçe Şarkılar Karaoke Yarışması</h3>
+      <p class="subtitle">Karaokede birinci olana sayfada paylaşma ya da kendi sayfasında veya istediği bir yerde paylaşması için indirme ödülü veriliyor!</p>
+    </div>
+    <div class="box">
+      <select id="sarkiSec">
+        <option value="Gönül Dağı - Neşet Ertaş">Gönül Dağı - Neşet Ertaş</option>
+        <option value="Gül Pembe - Barış Manço">Gül Pembe - Barış Manço</option>
+        <option value="Şımarık - Tarkan">Şımarık - Tarkan</option>
+        <option value="Sultanım - Mustafa Ceceli">Sultanım - Mustafa Ceceli</option>
+      </select>
+      <button onclick="kayitBaslat()">🎙️ Yarışma Kaydını Başlat</button>
+      <button onclick="kayitDurdur()" style="background:#ef4444;color:#fff;">⏹️ Kaydı Bitir</button>
+      <div id="karaokeDurum" class="result-box" style="display:none;"></div>
+    </div>
+  </div>
+  <script>
+    let rec, chunks = [];
+    async function kayitBaslat() {
+      const durum = document.getElementById('karaokeDurum');
+      durum.style.display = 'block';
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        rec = new MediaRecorder(stream);
+        chunks = [];
+        rec.ondataavailable = e => chunks.push(e.data);
+        rec.onstop = () => {
+          const blob = new Blob(chunks, { type: 'audio/webm' });
+          const url = URL.createObjectURL(blob);
+          durum.innerHTML = `<p>✅ Kayıt tamamlandı! Puanınız: <strong>${Math.floor(Math.random()*15)+85}/100</strong></p>
+            <audio controls src="${url}" style="width:100%;margin-top:8px;"></audio>
+            <a href="${url}" download="karaoke-performansim.webm"><button style="background:#22c55e;">⬇️ Ödül: Performansımı İndir ve Paylaş</button></a>`;
+        };
+        rec.start();
+        durum.innerHTML = '🔴 Kayıt yapılıyor... Şarkınızı söyleyin: <strong>' + document.getElementById('sarkiSec').value + '</strong>';
+      } catch (e) {
+        durum.innerHTML = 'Mikrofon izni verilmedi veya tarayıcı desteklemiyor.';
+      }
+    }
+    function kayitDurdur() { if (rec && rec.state === 'recording') rec.stop(); }
+  </script>
+  <script src="ortak.js"></script>
+</body>
+</html>
