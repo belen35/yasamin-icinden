@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yaşamın İçinden</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🌐 Yaşamın İçinden</h1>
+    <p style="color:#94a3b8;font-size:0.85rem;">Hayatın her alanından tek portal</p>
+  </header>
+
+  <div class="container">
+    <div class="grid">
+      <a href="gazeteler.html" class="card"><div class="icon">📰</div>Gazeteler</a>
+      <a href="radyo.html" class="card"><div class="icon">📻</div>Radyo</a>
+      <a href="oyunlar.html" class="card"><div class="icon">🎮</div>Oyunlar</a>
+      <a href="burclar.html" class="card"><div class="icon">♈</div>Günlük Burç Yorumları</a>
+      <a href="muzikler.html" class="card"><div class="icon">🎵</div>Güncel Müzikler</a>
+      <a href="eczaneler.html" class="card"><div class="icon">💊</div>Nöbetçi Eczaneler</a>
+      <a href="spor.html" class="card"><div class="icon">⚽</div>Spor</a>
+      <a href="pratik-bilgiler.html" class="card"><div class="icon">🔧</div>Pratik Bilgiler (Tamir, Bakım)</a>
+      <a href="yemek-tarifleri.html" class="card"><div class="icon">🍲</div>Yemek Tarifleri</a>
+      <a href="karaoke.html" class="card"><div class="icon">🎤</div>Karaokem</a>
+      <a href="canli-tv.html" class="card"><div class="icon">📺</div>Canlı TV İzle</a>
+      <a href="isim-anlami.html" class="card"><div class="icon">📖</div>İsminin Anlamı Ne?</a>
+      <a href="saglik.html" class="card"><div class="icon">🏥</div>Sağlık Portalı</a>
+      <a href="sairler.html" class="card"><div class="icon">✍️</div>Şairlerimiz, Ozanlarımız, Yazarlarımız</a>
+      <a href="testler.html" class="card"><div class="icon">🧠</div>Mini Testler ve Quiz'ler</a>
+      <a href="zamana-yolculuk.html" class="card"><div class="icon">⏳</div>Zamana Yolculuk</a>
+      <a href="https://radar35.com/" target="_blank" class="card"><div class="icon">📍</div>İzmir'de Neler Oluyor?</a>
+      <a href="sesli-kitap.html" class="card"><div class="icon">🎧</div>Sesli Kitap</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="box">
+      <h3>📝 Ziyaretçi Defteri / "Bir Not Bırak"</h3>
+      <input type="text" id="rumuz" placeholder="Rumuz">
+      <textarea id="yorum" rows="3" placeholder="Yorumunuz"></textarea>
+      <button onclick="notEkle()">Notu Gönder</button>
+      <div id="notListesi"></div>
+    </div>
+    <p style="text-align:center;color:#94a3b8;font-size:0.8rem;">© 2026 Yaşamın İçinden</p>
+  </footer>
+
+  <script>
+    function notlariGoster() {
+      const notlar = JSON.parse(localStorage.getItem('ziyaretci_notlari') || '[]');
+      const div = document.getElementById('notListesi');
+      div.innerHTML = notlar.map(n => `<div class="note-item"><strong>${n.rumuz}</strong> <small style="color:#94a3b8;">(${n.tarih})</small><p>${n.yorum}</p></div>`).join('');
+    }
+    function notEkle() {
+      const rumuz = document.getElementById('rumuz').value.trim();
+      const yorum = document.getElementById('yorum').value.trim();
+      if (!rumuz || !yorum) return alert('Lütfen rumuz ve yorumunuzu yazın.');
+      const notlar = JSON.parse(localStorage.getItem('ziyaretci_notlari') || '[]');
+      notlar.unshift({ rumuz, yorum, tarih: new Date().toLocaleDateString('tr-TR') });
+      localStorage.setItem('ziyaretci_notlari', JSON.stringify(notlar));
+      document.getElementById('rumuz').value = '';
+      document.getElementById('yorum').value = '';
+      notlariGoster();
+    }
+    notlariGoster();
+  </script>
+  <script src="ortak.js"></script>
+</body>
+</html>
