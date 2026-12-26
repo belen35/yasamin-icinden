@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nereyi Gezsem - Yaşamın İçinden</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .gezi-wrap { max-width: 1100px; margin: 20px auto; padding: 0 14px; }
+    .gezi-filtre { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .gezi-filtre select, .gezi-filtre input {
+      flex: 1 1 220px; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid #334155; background: #1e293b; color: #f8fafc;
+    }
+    .sehir-baslik { margin: 24px 0 12px; color: #38bdf8; border-bottom: 1px solid #334155; padding-bottom: 6px; }
+    .mekan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .mekan-kart {
+      background: #1e293b; border: 1px solid #334155; border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .mekan-foto { width: 100%; height: 180px; object-fit: cover; background: #0f172a; }
+    .mekan-govde { padding: 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .mekan-ust { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .mekan-ust h3 { margin: 0; font-size: 1.08rem; color: #f8fafc; }
+    .mekan-il { font-size: 0.82rem; color: #94a3b8; white-space: nowrap; }
+    .yildizlar { display: flex; gap: 4px; align-items: center; }
+    .yildiz-btn {
+      background: none; border: none; font-size: 1.35rem; cursor: pointer;
+      color: #475569; padding: 0 2px; width: auto;
+    }
+    .yildiz-btn.aktif { color: #facc15; }
+    .nav-btn {
+      display: inline-block; text-align: center; padding: 9px 12px;
+      border-radius: 8px; background: #0284c7; color: #fff; text-decoration: none; font-weight: 600;
+    }
+    .ani-kutu { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 10px; }
+    .ani-kutu label { display: block; font-size: 0.85rem; color: #bae6fd; margin-bottom: 6px; }
+    .ani-kutu textarea {
+      width: 100%; min-height: 64px; border-radius: 8px; border: 1px solid #334155;
+      background: #1e293b; color: #f8fafc; padding: 8px; resize: vertical;
+    }
+    .ani-kaydet { margin-top: 6px; padding: 7px 12px; border-radius: 8px; background: #16a34a; color: #fff; border: none; width: auto; }
+    .ani-liste { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .ani-ogesi { font-size: 0.84rem; background: #1e293b; padding: 7px 9px; border-radius: 8px; color: #e2e8f0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🗺️ Nereyi Gezsem</h1>
+    <p><a href="index.html">← Ana Sayfaya Dön</a></p>
+  </header>
+
+  <main class="gezi-wrap">
+    <div class="gezi-filtre">
+      <select id="sehirSec">
+        <option value="TUMU">Tüm Şehirler (81 İl)</option>
+      </select>
+      <input id="aramaInput" type="search" placeholder="Şehir veya yer ara (ör. Saat Kulesi, Gölet)...">
+    </div>
+    <div id="geziAlani"></div>
+  </main>
+
+  <script src="gezilecek-yerler.js"></script>
+  <script>
+    const ILLER = [
+      "Adana","Adıyaman","Afyonkarahisar","Ağrı","Aksaray","Amasya","Ankara","Antalya","Ardahan","Artvin",
+      "Aydın","Balıkesir","Bartın","Batman","Bayburt","Bilecik","Bingöl","Bitlis","Bolu","Burdur",
+      "Bursa","Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Düzce","Edirne","Elazığ","Erzincan",
+      "Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkari","Hatay","Iğdır","Isparta","İstanbul",
+      "İzmir","Kahramanmaraş","Karabük","Karaman","Kars","Kastamonu","Kayseri","Kırıkkale","Kırklareli","Kırşehir",
+      "Kilis","Kocaeli","Konya","Kütahya","Malatya","Manisa","Mardin","Mersin","Muğla","Muş",
+      "Nevşehir","Niğde","Ordu","Osmaniye","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas",
+      "Şanlıurfa","Şırnak","Tekirdağ","Tokat","Trabzon","Tunceli","Uşak","Van","Yalova","Yozgat","Zonguldak"
+    ];
+
+    const OZEL_VERI = window.OZEL_GEZI_VERISI || {};
+    const depolamaKey = "nereyi_gezsem_v1";
+    const kayit = JSON.parse(localStorage.getItem(depolamaKey) || '{"puanlar":{},"anilar":{}}');
+
+    function ilicinYerlerOlustur(il) {
+      if (OZEL_VERI[il] && OZEL_VERI[il].length >= 6) return OZEL_VERI[il];
+      const sablonlar = [
+        ["Merkez Meydan ve Tarihi Çarşı", "tarihi çarşı"],
+        ["Şehir Kalesi ve Seyir Terası", "kale seyir"],
+        ["Ulu Cami ve Külliye Çevresi", "cami mimari"],
+        ["Doğa Parkı ve Mesire Alanı", "doğa parkı"],
+        ["Arkeoloji ve Kent Müzesi", "müze"],
+        ["Yöresel Lezzetler Sokağı", "çarşı sokak"]
+      ];
+      return sablonlar.map(([ad, etiket], i) => ({
+        id: `${il}-${i + 1}`,
+        ad: `${il} ${ad}`,
+        aciklama: `${il} ilinde en çok ziyaret edilen ${etiket} noktalarından biri.`,
+        foto: `https://source.unsplash.com/600x400/?${encodeURIComponent(il + " turkey " + etiket)}`,
+        sorgu: `${il} ${ad} Türkiye`
+      }));
+    }
+
+    function yedekSvg(baslik) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360"><rect width="100%" height="100%" fill="#0f172a"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="24">${baslik.replace(/[<>&"]/g, "")}</text></svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const sehirSec = document.getElementById("sehirSec");
+    ILLER.forEach(il => {
+      const opt = document.createElement("option");
+      opt.value = il;
+      opt.textContent = il;
+      sehirSec.appendChild(opt);
+    });
+
+    function ciz() {
+      const seciliIl = sehirSec.value;
+      const aranan = document.getElementById("aramaInput").value.trim().toLocaleLowerCase("tr");
+      const hedefIller = seciliIl === "TUMU" ? ILLER : [seciliIl];
+      const alan = document.getElementById("geziAlani");
+      alan.innerHTML = "";
+
+      hedefIller.forEach(il => {
+        const yerler = ilicinYerlerOlustur(il).filter(y =>
+          !aranan || y.ad.toLocaleLowerCase("tr").includes(aranan) || il.toLocaleLowerCase("tr").includes(aranan)
+        );
+        if (!yerler.length) return;
+
+        const h2 = document.createElement("h2");
+        h2.className = "sehir-baslik";
+        h2.textContent = `${il} (${yerler.length} Öne Çıkan Yer)`;
+        alan.appendChild(h2);
+
+        const grid = document.createElement("div");
+        grid.className = "mekan-grid";
+
+        yerler.forEach(y => {
+          const puan = kayit.puanlar[y.id] || 0;
+          const anilar = kayit.anilar[y.id] || [];
+          const kart = document.createElement("article");
+          kart.className = "mekan-kart";
+
+          const img = document.createElement("img");
+          img.className = "mekan-foto";
+          img.src = y.foto;
+          img.alt = y.ad;
+          img.loading = "lazy";
+          img.onerror = () => { img.src = yedekSvg(y.ad); };
+
+          const govde = document.createElement("div");
+          govde.className = "mekan-govde";
+
+          const ust = document.createElement("div");
+          ust.className = "mekan-ust";
+          ust.innerHTML = `<h3>${y.ad}</h3><span class="mekan-il">${il}</span>`;
+
+          const acik = document.createElement("p");
+          acik.style.margin = "0";
+          acik.style.color = "#cbd5e1";
+          acik.style.fontSize = "0.92rem";
+          acik.textContent = y.aciklama;
+
+          const yildizDiv = document.createElement("div");
+          yildizDiv.className = "yildizlar";
+          for (let s = 1; s <= 5; s++) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "yildiz-btn" + (s <= puan ? " aktif" : "");
+            b.textContent = "★";
+            b.title = `${s} yıldız ver`;
+            b.onclick = () => {
+              kayit.puanlar[y.id] = s;
+              localStorage.setItem(depolamaKey, JSON.stringify(kayit));
+              ciz();
+            };
+            yildizDiv.appendChild(b);
+          }
+
+          const nav = document.createElement("a");
+          nav.className = "nav-btn";
+          nav.target = "_blank";
+          nav.rel = "noopener";
+          nav.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(y.sorgu || (y.ad + " " + il))}`;
+          nav.textContent = "🧭 Navigasyon Başlat";
+
+          const aniKutu = document.createElement("div");
+          aniKutu.className = "ani-kutu";
+          aniKutu.innerHTML = `
+            <label for="ani-${y.id}">Bir anınızı paylaşmak ister misiniz?</label>
+            <textarea id="ani-${y.id}" placeholder="Bu yerle ilgili anınızı yazın..."></textarea>
+            <button type="button" class="ani-kaydet">Anıyı Kaydet</button>
+            <div class="ani-liste">${anilar.map(a => `<div class="ani-ogesi">📝 ${a}</div>`).join("")}</div>
+          `;
+
+          aniKutu.querySelector(".ani-kaydet").onclick = () => {
+            const ta = aniKutu.querySelector("textarea");
+            const metin = ta.value.trim();
+            if (!metin) return;
+            kayit.anilar[y.id] = [metin, ...anilar];
+            localStorage.setItem(depolamaKey, JSON.stringify(kayit));
+            ciz();
+          };
+
+          govde.append(ust, acik, yildizDiv, nav, aniKutu);
+          kart.append(img, govde);
+          grid.appendChild(kart);
+        });
+
+        alan.appendChild(grid);
+      });
+    }
+
+    sehirSec.onchange = ciz;
+    document.getElementById("aramaInput").oninput = ciz;
+    ciz();
+  </script>
+  <script src="ortak.js"></script>
+</body>
+</html>
