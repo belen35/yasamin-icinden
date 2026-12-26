@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sesli Kitaplar - Yaşamın İçinden</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .wrap { max-width: 960px; margin: 20px auto; padding: 0 14px; }
+    .kitap { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .kitap h3 { margin: 0 0 4px; color: #38bdf8; }
+    .yazar { font-size: 0.88rem; color: #94a3b8; margin-bottom: 10px; }
+    .btn-grup { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .btn-grup button { padding: 8px 14px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; }
+    .oku { background: #0284c7; color: #fff; }
+    .dur { background: #475569; color: #fff; }
+    .ozet { color: #e2e8f0; line-height: 1.65; margin: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎧 Sesli Kitaplar</h1>
+    <p><a href="index.html">← Ana Sayfaya Dön</a></p>
+  </header>
+
+  <main class="wrap">
+    <div id="liste"></div>
+  </main>
+
+  <footer>© 2026 Yaşamın İçinden</footer>
+  <script>
+    const KITAPLAR = [
+      {
+        ad: "Kısa Denemeler: Sabır ve Ustalık",
+        yazar: "Yaşam Seçkisi",
+        metin: "Bir işi aceleye getirmeden, her parçasını anlayarak yapmak hem emeği korur hem de zihni dinlendirir."
+      },
+      {
+        ad: "Yol Kenarı Notları",
+        yazar: "Gezi Defteri",
+        metin: "Haritada küçük görünen duraklar, çoğu zaman yolculuğun en unutulmaz sohbetlerine ev sahipliği yapar."
+      },
+      {
+        ad: "Akşamüstü Hikayeleri",
+        yazar: "Klasik Seçki",
+        metin: "Günün telaşı dindiğinde pencereden sızan ışık, yarın için yeni bir başlangıç fikri taşır."
+      }
+    ];
+
+    const liste = document.getElementById("liste");
+    liste.innerHTML = KITAPLAR.map((k, i) => `
+      <article class="kitap">
+        <h3>${k.ad}</h3>
+        <div class="yazar">${k.yazar}</div>
+        <p class="ozet">${k.metin}</p>
+        <div class="btn-grup">
+          <button class="oku" onclick="okuMetin(${i})">▶ Sesli Dinle</button>
+          <button class="dur" onclick="durdur()">⏹ Durdur</button>
+        </div>
+      </article>
+    `).join("");
+
+    function durdur() {
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+    }
+    function okuMetin(i) {
+      durdur();
+      if (!("speechSynthesis" in window)) {
+        alert("Bu cihazda tarayıcı sesli okuma desteklenmiyor.");
+        return;
+      }
+      const u = new SpeechSynthesisUtterance(`${KITAPLAR[i].ad}. ${KITAPLAR[i].metin}`);
+      u.lang = "tr-TR";
+      speechSynthesis.speak(u);
+    }
+  </script>
+  <script src="ortak.js"></script>
+</body>
+</html>

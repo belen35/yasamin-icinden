@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tamir Rehberleri - Yaşamın İçinden</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .wrap { max-width: 1000px; margin: 20px auto; padding: 0 14px; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .bar input, .bar select { flex: 1 1 220px; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; }
+    .kart { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .kart h3 { margin: 0 0 6px; color: #38bdf8; }
+    .etiket { display: inline-block; font-size: 0.78rem; background: #0f172a; color: #94a3b8; padding: 3px 8px; border-radius: 999px; margin-bottom: 8px; }
+    .kart ol, .kart ul { margin: 8px 0 0 18px; color: #e2e8f0; line-height: 1.6; }
+    .uyari { margin-top: 10px; padding: 10px 12px; border-left: 3px solid #f59e0b; background: #0f172a; color: #fde68a; border-radius: 6px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛠️ Tamir Rehberleri</h1>
+    <p><a href="index.html">← Ana Sayfaya Dön</a></p>
+  </header>
+
+  <main class="wrap">
+    <div class="bar">
+      <input id="ara" type="search" placeholder="Arıza veya parça ara (ör. rezervuar, priz, kombi)...">
+      <select id="kat">
+        <option value="TUMU">Tüm Kategoriler</option>
+        <option value="Tesisat">Tesisat</option>
+        <option value="Elektrik">Elektrik</option>
+        <option value="Beyaz Eşya & Isıtma">Beyaz Eşya & Isıtma</option>
+        <option value="Mobilya & Kapı">Mobilya & Kapı</option>
+      </select>
+    </div>
+    <div id="liste"></div>
+  </main>
+
+  <footer>© 2026 Yaşamın İçinden</footer>
+  <script>
+    const REHBERLER = [
+      {
+        baslik: "Gömme / Klozet Rezervuar Su Kaçırma ve Şamandıra Ayarı",
+        kat: "Tesisat",
+        ozet: "Hazneye sürekli su dolması veya klozet içine sızma durumunda hızlı teşhis.",
+        adimlar: [
+          "Rezervuarın yanındaki ara musluğu saat yönünde çevirerek kapatın.",
+          "Kapak altındaki şamandıra kolunu ve flatör contasını kontrol edin; kireç tortusu varsa sirke/kireç çözücü ile temizleyin.",
+          "Boşaltma contasının (conta halkası) deforme olup olmadığını inceleyin; sertleşmişse yenisiyle değiştirin.",
+          "Suyu açıp 2-3 tam doldurma/boşaltma döngüsünde sızıntıyı test edin."
+        ],
+        uyari: "Kireçli contayı zorlayarak tırnakla kazımayın; sızdırmazlık yüzeyini çizebilirsiniz."
+      },
+      {
+        baslik: "Musluk Damlatması ve Kartuş / Salmastra Değişimi",
+        kat: "Tesisat",
+        ozet: "Tek kollu veya klasik çevirmeli bataryalarda damlama kesme işlemi.",
+        adimlar: [
+          "Soğuk ve sıcak su vanalarını kapatın, bataryayı açarak içerideki basıncı boşaltın.",
+          "Kolu sabitleyen tapa/alyans vidasını söküp gövdeyi çıkarın.",
+          "İçerideki seramik kartuşu veya salmastrayı kargaburnu/anahtarla söküp aynı ölçüde yedekle değiştirin.",
+          "O-ring contalara çok az silikon gres sürerek yerine oturtun."
+        ],
+        uyari: "Yeni kartuşu alırken eski parçayı yanınıza alın; tırnak ve çap farkı su kaçırabilir."
+      },
+      {
+        baslik: "Isınmayan veya Gevşek Mutfak Prizinin Kontrolü",
+        kat: "Elektrik",
+        ozet: "Fişin prizde durmaması veya ısınma belirtisinde güvenlik adımları.",
+        adimlar: [
+          "Pano üzerinden ilgili sigortayı (ve kaçak akım rölesini test ederek) kapatın; kontrol kalemiyle enerjisizliği doğrulayın.",
+          "Priz kapağını söküp faz, nötr ve toprak klemens vidalarının gevşek olup olmadığını kontrol edin.",
+          "Yanık veya kararmış kablo ucu varsa temizleyip sağlam yuvaya sıkın.",
+          "Yüksek güçlü cihazları (kettle, fırın, ütü) aynı çoklu prize bağlamayın."
+        ],
+        uyari: "Kablolarda erime, kokulu yanık veya duvardan kıvılcım varsa müdahale etmeden yetkili elektrikçi çağırın."
+      },
+      {
+        baslik: "Kombi Basınç Düşmesi ve Radyatör Havası Alma",
+        kat: "Beyaz Eşya & Isıtma",
+        ozet: "Peteklerin üst kısmı soğuk kalması veya 1 bar altına inen basınç için.",
+        adimlar: [
+          "Kombiyi kapatıp suyun soğumasını bekleyin.",
+          "Doldurma musluğunu yavaşça açarak manometreyi 1.2 - 1.5 bar seviyesine getirin ve musluğu sıkıca kapatın.",
+          "Alt kattaki peteklerden başlayarak purjör anahtarıyla havasını alın; su gelince kapatın.",
+          "Basınç tekrar düşerse sonradan kontrolü tamamlayın."
+        ],
+        uyari: "Basıncı 2 barın üzerine çıkarmayın; emniyet ventili açabilir."
+      },
+      {
+        baslik: "Mutfak Dolabı Amortisörü ve Menteşe Ayarı",
+        kat: "Mobilya & Kapı",
+        ozet: "Sarkan veya kapanmayan dolap kapaklarının hizalanması.",
+        adimlar: [
+          "Menteşe üzerindeki derinlik ve yükseklik ayar vidalarını çeyrek tur gevşetin.",
+          "Kapağı gövdeyle paralel hizalayıp vidaları karşılıklı sıkın.",
+          "Gazlı amortisör (pist) görevini yitirdiyse Newton (N) değerini okuyup aynı güçte çift olarak değiştirin."
+        ],
+        uyari: "Ağır kapaklarda tek amortisör yerine ikili değişim menteşe yorulmasını önler."
+      }
+    ];
+
+    const liste = document.getElementById("liste");
+    const ara = document.getElementById("ara");
+    const kat = document.getElementById("kat");
+
+    function ciz() {
+      const q = ara.value.trim().toLocaleLowerCase("tr");
+      const k = kat.value;
+      const filt = REHBERLER.filter(r =>
+        (k === "TUMU" || r.kat === k) &&
+        (!q || r.baslik.toLocaleLowerCase("tr").includes(q) || r.ozet.toLocaleLowerCase("tr").includes(q) || r.adimlar.some(a => a.toLocaleLowerCase("tr").includes(q)))
+      );
+      liste.innerHTML = filt.length ? filt.map(r => `
+        <article class="kart">
+          <span class="etiket">${r.kat}</span>
+          <h3>${r.baslik}</h3>
+          <p style="margin:0;color:#cbd5e1;">${r.ozet}</p>
+          <ol>${r.adimlar.map(a => `<li>${a}</li>`).join("")}</ol>
+          <div class="uyari">⚠️ ${r.uyari}</div>
+        </article>
+      `).join("") : `<div class="kart"><p>Aramanızla eşleşen rehber bulunamadı.</p></div>`;
+    }
+    ara.oninput = ciz;
+    kat.onchange = ciz;
+    ciz();
+  </script>
+  <script src="ortak.js"></script>
+</body>
+</html>
