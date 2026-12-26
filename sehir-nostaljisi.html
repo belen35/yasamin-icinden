@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Şehir Nostaljisi - Yaşamın İçinden</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .wrap { max-width: 1000px; margin: 20px auto; padding: 0 14px; }
+    .kart { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .kart h3 { margin: 0 0 6px; color: #38bdf8; }
+    .yil { font-size: 0.82rem; color: #94a3b8; margin-bottom: 8px; }
+    .ani-form { display: grid; gap: 8px; background: #0f172a; padding: 14px; border-radius: 12px; border: 1px solid #334155; margin-top: 18px; }
+    .ani-form input, .ani-form textarea { padding: 9px 10px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; }
+    .ani-form button { padding: 10px; border-radius: 8px; border: none; background: #16a34a; color: #fff; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏛️ Şehir Nostaljisi</h1>
+    <p><a href="index.html">← Ana Sayfaya Dön</a></p>
+  </header>
+
+  <main class="wrap">
+    <div id="liste"></div>
+
+    <form id="aniForm" class="ani-form">
+      <strong style="color:#bbf7d0;">Kendi şehrinizi ve bir anınızı eklemek ister misiniz?</strong>
+      <input id="aSehir" required placeholder="Şehriniz (ör. İzmir, Ankara, Şırnak)">
+      <input id="aYil" placeholder="Yıl veya dönem (ör. 1990'lar)">
+      <textarea id="aMetin" rows="3" required placeholder="Bu şehirle ilgili bir anınızı yazın..."></textarea>
+      <button type="submit">Anıyı Ekle</button>
+    </form>
+  </main>
+
+  <footer>© 2026 Yaşamın İçinden</footer>
+  <script>
+    const KAYITLAR = [
+      { sehir: "İzmir — Kemeraltı & Konak Hattı", yil: "Eski Günler", metin: "Pasaj aralarındaki sahaflar, bakırcılar çarşısı ve akşamüstü vapur iskelelerindeki kalabalık, kentin en canlı hafızasını oluşturur." },
+      { sehir: "İzmir — Karabağlar & Çevre Mahalleler", yil: "Mahalle Kültürü", met: "Yaz akşamları apartman önlerinde kurulan sohbetler, mahalle fırınlarından çıkan sıcak ekmek ve çocukluk oyunları." },
+      { sehir: "Anadolu — Şehirlerarası Otobüs Terminalleri", yil: "Yolculuk Defteri", met: "Gece yarısı mola tesislerinde içilen çaylar, bagaj fişleri ve memlekete varış heyecanı." }
+    ];
+    const KEY = "yasam_nostalji_v1";
+    const ekliler = JSON.parse(localStorage.getItem(KEY) || "[]");
+    const tumu = [...ekliler, ...KAYITLAR];
+
+    document.getElementById("liste").innerHTML = tumu.map(k => `
+      <article class="kart">
+        <h3>${k.sehir}</h3>
+        <div class="yil">${k.yil || "Hatıra"}</div>
+        <p style="margin:0;color:#e2e8f0;line-height:1.6;">${k.metin}</p>
+      </article>
+    `).join("");
+
+    document.getElementById("aniForm").onsubmit = e => {
+      e.preventDefault();
+      ekliler.unshift({
+        sehir: document.getElementById("aSehir").value.trim(),
+        yil: document.getElementById("aYil").value.trim() || "Paylaşılan Anı",
+        metin: document.getElementById("aMetin").value.trim()
+      });
+      localStorage.setItem(KEY, JSON.stringify(ekliler));
+      location.reload();
+    };
+  </script>
+  <script src="ortak.js"></script>
+</body>
+</html>

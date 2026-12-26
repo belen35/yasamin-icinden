@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Şiir Antolojisi - Yaşamın İçinden</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .wrap { max-width: 960px; margin: 20px auto; padding: 0 14px; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .bar input, .bar select { flex: 1 1 220px; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; }
+    .siir-kart { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+    .siir-kart h3 { margin: 0 0 4px; color: #38bdf8; }
+    .sair { color: #cbd5e1; font-size: 0.92rem; margin-bottom: 12px; font-weight: 600; }
+    .misralar { white-space: pre-line; color: #f8fafc; line-height: 1.8; font-style: italic; margin: 0; }
+    .form-kutu { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 14px; margin-top: 20px; display: grid; gap: 8px; }
+    .form-kutu input, .form-kutu textarea { padding: 9px 10px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; }
+    .form-kutu button { padding: 10px; border-radius: 8px; border: none; background: #0284c7; color: #fff; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>✍️ Şiir Antolojisi</h1>
+    <p><a href="index.html">← Ana Sayfaya Dön</a></p>
+  </header>
+
+  <main class="wrap">
+    <div class="bar">
+      <input id="ara" type="search" placeholder="Şiir, şair, yıl veya mısra ara...">
+      <select id="tema">
+        <option value="TUMU">Tüm Temalar</option>
+        <option value="Zaman & Yolculuk">Zaman & Yolculuk</option>
+        <option value="Memleket & Doğa">Memleket & Doğa</option>
+        <option value="İnsan & Hayat">İnsan & Hayat</option>
+      </select>
+    </div>
+    <div id="liste"></div>
+
+    <form id="siirForm" class="form-kutu">
+      <strong style="color:#bae6fd;">Antolojiye Şiir Ekle (Tarayıcıda Saklanır)</strong>
+      <input id="sBaslik" required placeholder="Şiir adı">
+      <input id="sSair" required placeholder="Şair adı (ör. Nazım Hikmet)">
+      <input id="sYil" placeholder="Doğum / Ölüm (ör. 1902 - 1963)">
+      <textarea id="sMetin" rows="5" required placeholder="Şiirin tamamını yazın..."></textarea>
+      <button type="submit">Şiiri Kaydet</button>
+    </form>
+  </main>
+
+  <footer>© 2026 Yaşamın İçinden</footer>
+  <script>
+    const SIIRLER = [
+      {
+        baslik: "Sessiz Gemi",
+        sair: "Yahya Kemal Beyatlı",
+        yil: "1884 - 1958",
+        tema: "Zaman & Yolculuk",
+        metin: "Artık demir almak günü gelmişse zamandan,\nMeçhule giden bir gemi kalkar bu limandan.\nHiç yolcusu yokmuş gibi sessizce alır yol;\nSallanmaz o kalkışta ne mendil, ne de bir kol.\nRıhtımda kalanlar bu seyahatle elemdir,\nGünlerce siyah ufka bakan gözler nemlidir.\nBiçare gönüller! Ne giden son gemidir bu!\nHicranlı hayatın ne de son matemidir bu!\nDünyada sevilmiş ve seven nafile bekler;\nBilmez ki giden sevgililer dönmeyecekler.\nBirçok gidenin her biri memnun ki yerinden,\nBirçok seneler geçti; dönen yok seferinden."
+      },
+      {
+        baslik: "Otuz Beş Yaş",
+        sair: "Cahit Sıtkı Tarancı",
+        yil: "1910 - 1956",
+        tema: "Zaman & Yolculuk",
+        metin: "Yaş otuz beş! Yolun yarısı eder.\nDante gibi ortasındayız ömrün.\nDelikanlı çağımızdaki cevher,\nYalvarmak, yakarmak nafile bugün,\nGözünün yaşına bakmadan gider.\n\nŞakaklarıma kar mı yağdı ne var?\nBenim mi Allahım bu çizgili yüz?\nYa gözler altındaki mor halkalar?\nNeden böyle düşman görünürsünüz,\nYıllar yılı dost bildiğim aynalar?\n\nZamanla nasıl değişiyor insan!\nHangi resmime baksam ben değilim.\nNerde o günler, o şevk, o heyecan?\nBu güler yüzlü adam ben değilim;\nYalandır kaygısız olduğum yalan."
+      },
+      {
+        baslik: "İstanbul'u Dinliyorum",
+        sair: "Orhan Veli Kanık",
+        yil: "1914 - 1950",
+        tema: "Memleket & Doğa",
+        metin: "İstanbul'u dinliyorum, gözlerim kapalı;\nÖnce hafiften bir rüzgar esiyor;\nYavaş yavaş sallanıyor\nYapraklar, ağaçlarda;\nUzaklarda, çok uzaklarda,\nSucuların hiç durmayan çıngırakları;\nİstanbul'u dinliyorum, gözlerim kapalı.\n\nİstanbul'u dinliyorum, gözlerim kapalı;\nKuşlar geçiyor, derken sürülerle, çığlık çığlık,\nAğlardan mı, kolyelerden mi,\nKıyıyı mı, yoksa bir kızı mı;\nİstanbul'u dinliyorum, gözlerim kapalı."
+      },
+      {
+        baslik: "Memleketim",
+        sair: "Ahmet Muhip Dıranas",
+        yil: "1909 - 1980",
+        tema: "Memleket & Doğa",
+        metin: "Memleketim, memleketim,\nNe kadar güzeldir dağların,\nOvaların, derelerin,\nGökyüzün, bulutların.\n\nHer sabah güneş doğarken\nUyanır taşlar, ağaçlar,\nBir türkü tutturur rüzgar\nKöklerinden dallarına."
+      },
+      {
+        baslik: "Kaldırımlar",
+        sair: "Necip Fazıl Kısakürek",
+        yil: "1904 - 1983",
+        tema: "İnsan & Hayat",
+        metin: "Sokaktayım, kimsesiz bir sokak ortasında;\nYürüyorum, arkama bakmadan yürüyorum.\nYolumun karanlığa saplanan noktasında,\nSanki beni bekleyen bir hayal görüyorum.\n\nKara gökler kül rengi bulutlarla kapanık;\nEvlerin bacasını kolluyor yıldırımlar.\nBu gece yarısında iki kişi uyanık:\nBiri benim, biri de serseri kaldırımlar."
+      },
+      {
+        baslik: "Yaşamaya Dair",
+        sair: "Nâzım Hikmet",
+        yil: "1902 - 1963",
+        tema: "İnsan & Hayat",
+        metin: "Yaşamak şakaya gelmez,\nbüyük bir ciddiyetle yaşayacaksın\nbir sincap gibi mesela,\nyani dışından hiç beklemezken,\nyani öte yandan yaşamak yaman bir şey,\nsen beklersin ki o da seni beklesin."
+      }
+    ];
+
+    const KEY = "yasam_siirler_v2";
+    const ozel = JSON.parse(localStorage.getItem(KEY) || "[]");
+    const tumu = [...ozel, ...SIIRLER];
+
+    const liste = document.getElementById("liste");
+    const ara = document.getElementById("ara");
+    const tema = document.getElementById("tema");
+
+    function ciz() {
+      const q = ara.value.trim().toLocaleLowerCase("tr");
+      const t = tema.value;
+      const filt = tumu.filter(s =>
+        (t === "TUMU" || (s.tema || "İnsan & Hayat") === t) &&
+        (!q ||
+          s.baslik.toLocaleLowerCase("tr").includes(q) ||
+          s.sair.toLocaleLowerCase("tr").includes(q) ||
+          (s.yil || "").toLocaleLowerCase("tr").includes(q) ||
+          s.metin.toLocaleLowerCase("tr").includes(q))
+      );
+      liste.innerHTML = filt.map(s => `
+        <article class="siir-kart">
+          <h3>${s.baslik}</h3>
+          <div class="sair">${s.sair} (${s.yil || "Tarih belirtilmemiş"}) • ${s.tema || "Kişisel Seçki"}</div>
+          <p class="misralar">${s.metin}</p>
+        </article>
+      `).join("") || `<div class="siir-kart"><p>Aramanızla eşleşen şiir bulunamadı.</p></div>`;
+    }
+
+    document.getElementById("siirForm").onsubmit = e => {
+      e.preventDefault();
+      ozel.unshift({
+        baslik: document.getElementById("sBaslik").value.trim(),
+        sair: document.getElementById("sSair").value.trim(),
+        yil: document.getElementById("sYil").value.trim() || "Tarih belirtilmemiş",
+        tema: "İnsan & Hayat",
+        metin: document.getElementById("sMetin").value.trim()
+      });
+      localStorage.setItem(KEY, JSON.stringify(ozel));
+      location.reload();
+    };
+    ara.oninput = ciz;
+    tema.onchange = ciz;
+    ciz();
+  </script>
+  <script src="ortak.js"></script>
+</body>
+</html>
