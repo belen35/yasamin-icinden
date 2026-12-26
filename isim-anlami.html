@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İsim Anlamları - Yaşamın İçinden</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .wrap { max-width: 1060px; margin: 20px auto; padding: 0 14px; }
+    .arama-kutu { background: #0f172a; border: 1px solid #38bdf8; border-radius: 14px; padding: 14px; margin-bottom: 16px; }
+    .arama-kutu label { display: block; color: #bae6fd; font-weight: 700; margin-bottom: 8px; }
+    .arama-kutu input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 1rem; }
+    .sayac { margin-top: 8px; font-size: 0.85rem; color: #94a3b8; }
+    .eslesen-ozet { margin-bottom: 14px; padding: 14px; border-radius: 12px; background: #172554; border: 1px solid #60a5fa; color: #e0f2fe; display: none; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .kart { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 14px; }
+    .kart h3 { margin: 0 0 4px; color: #38bdf8; }
+    .meta { font-size: 0.82rem; color: #94a3b8; margin-bottom: 8px; }
+    .ekle-kutu { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 14px; margin-top: 22px; display: grid; gap: 8px; }
+    .ekle-kutu input { padding: 9px 10px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; }
+    .ekle-kutu button { padding: 10px; border-radius: 8px; border: none; background: #0284c7; color: #fff; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📖 İsim Anlamları</h1>
+    <p><a href="index.html">← Ana Sayfaya Dön</a></p>
+  </header>
+
+  <main class="wrap">
+    <div class="arama-kutu">
+      <label for="isimBul">İsim Bul</label>
+      <input id="isimBul" type="search" placeholder="Aramak istediğiniz ismi yazın (ör. Osman, Besna, Zeynep, Kerem)...">
+      <div id="sayac" class="sayac"></div>
+    </div>
+    <div id="eslesenOzet" class="eslesen-ozet"></div>
+    <div id="liste" class="grid"></div>
+
+    <form id="ekleForm" class="ekle-kutu">
+      <strong style="color:#bae6fd;">Listeye İsim Ekle (Tarayıcıda Saklanır)</strong>
+      <input id="yAd" required placeholder="İsim">
+      <input id="yKoken" placeholder="Köken (ör. Türkçe, Arapça)">
+      <input id="yAnlam" required placeholder="Anlamı">
+      <button type="submit">Kaydet</button>
+    </form>
+  </main>
+
+  <footer>© 2026 Yaşamın İçinden</footer>
+  <script>
+    const ISIMLER = [
+      ["Ahmet", "Arapça", "Övgüye değer, çok hamdedilen."],
+      ["Ayşe", "Arapça", "Dirlik içinde yaşayan, rahat ve huzurlu."],
+      ["Mehmet", "Arapça", "Övülmüş, takdir edilmiş."],
+      ["Fatma", "Arapça", "Çocuklarını sütten kesen; iffetli ve saygın."],
+      ["Mustafa", "Arapça", "Seçilmiş, arınmış, güzide."],
+      ["Zeynep", "Arapça", "Babasının süsü, değerli taş."],
+      ["Emre", "Türkçe", "Aşık, vurgun, dost, arkadaş."],
+      ["Elif", "Arapça", "Alfabenin ilk harfi; sadelik ve zarafet."],
+      ["Ali", "Arapça", "Yüce, yüksek, ulu."],
+      ["Deniz", "Türkçe", "Enginlik, özgürlük ve derinlik simgesi."],
+      ["Ece", "Türkçe", "Kraliçe, hükümdar; baş tacı."],
+      ["Barış", "Türkçe", "Uyum, uzlaşma ve esenlik."],
+      ["Cem", "Farsça", "Hükümdar, kadeh, toplanma."],
+      ["Defne", "Yunanca", "Zafer ve barış simgesi hoş kokulu ağaç."],
+      ["Kerem", "Arapça", "Cömertlik, asalet, yüce gönüllülük."],
+      ["İrem", "Arapça", "Cennet bahçesi olarak anılan efsanevi yer."],
+      ["Mert", "Farsça", "Sözünün eri, cesur, yürekli."],
+      ["Selin", "Fransızca / Türkçe", "Çağlayan su, coşkuyla akan dere."],
+      ["Kaan", "Türkçe", "Hanların hanı, kağan."],
+      ["Eylül", "Latince", "Sonbaharın ilk ayı; hüznün ve olgunluğun simgesi."],
+      ["Arda", "Türkçe", "Artçı, takip eden, iz bırakan."],
+      ["Buse", "Farsça", "Öpücük, sevgi ifadesi."],
+      ["Yusuf", "İbranice / Arapça", "Allah'ın lütfunu artırdığı kişi."],
+      ["Esra", "Arapça", "Gece yürüyüşü; hızlı ve çevik."],
+      ["Tuna", "Türkçe", "Büyük nehir; akıcılık ve güç."],
+      ["İpek", "Türkçe", "Yumuşaklık, incelik ve zarafet."],
+      ["Ömer", "Arapça", "Hayat, ömür, canlılık."],
+      ["Dilara", "Farsça", "Gönlü alan, sevgili, çekici."],
+      ["Umut", "Türkçe", "Geleceğe dair güzel beklenti ve inanç."],
+      ["Ceren", "Türkçe", "Genç ceylan, zarif ve çevik."],
+      ["Bora", "Türkçe", "Sert rüzgar, fırtına; atılganlık."],
+      ["Melisa", "Yunanca", "Bal arısı; çalışkanlık ve tatlılık."],
+      ["Hakan", "Türkçe", "Hükümdar, devlet başkanı."],
+      ["Yağmur", "Türkçe", "Bereket, yenilenme ve saflık."],
+      ["Onur", "Türkçe", "Şeref, haysiyet, özsaygı."],
+      ["Nehir", "Türkçe", "Büyük akarsu; süreklilik."],
+      ["Yiğit", "Türkçe", "Cesur, kahraman, gözü pek."],
+      ["Azra", "Arapça", "El değmemiş, temiz, bakire."],
+      ["Osman", "Arapça", "Genç ejderha, yiğit; tarihte köklü bir devlet adı."],
+      ["Hülya", "Arapça", "Tatlı hayal, düş, kuruntu."],
+      ["Serkan", "Farsça / Türkçe", "Başkan, önder, başkomutan."],
+      ["Gamze", "Farsça", "Gülerken yanakta oluşan çukur; işve."],
+      ["Burak", "Arapça", "Şimşek gibi hızlı, parıltılı."],
+      ["Gökçe", "Türkçe", "Mavi gözlü, gök renginde, güzel."],
+      ["Tolga", "Türkçe", "Eski savaş başlığı, miğfer."],
+      ["Büşra", "Arapça", "Müjde, sevinçli haber."],
+      ["Sinan", "Arapça", "Mızrak ucu, süngü."],
+      ["Pelin", "Türkçe", "Acı yavşan otu; hoş kokulu bitki."],
+      ["Volkan", "Latince", "Yanardağ; coşkun ve güçlü."],
+      ["Aslı", "Arapça", "Temel, kök, öz."],
+      ["Kadir", "Arapça", "Güçlü, kudretli, değer bilen."],
+      ["Nisan", "Arapça", "İlkbaharın ikinci ayı; tazelik."],
+      ["Eren", "Türkçe", "Ermiş, olgunlaşmış kişi."],
+      ["Meltem", "Yunanca", "Denizden karaya esen serin rüzgar."],
+      ["Murat", "Arapça", "İstek, dilek, amaç."],
+      ["Seda", "Farsça", "Ses, yankı, seda."],
+      ["Alper", "Türkçe", "Yiğit er, kahraman asker."],
+      ["Cansu", "Türkçe / Farsça", "Can veren su, yaşam kaynağı."],
+      ["Kemal", "Arapça", "Olgunluk, yetkinlik, erdem."],
+      ["Nazlı", "Türkçe", "Naz eden, cilveli, özenle sevilen."],
+      ["Tarık", "Arapça", "Sabah yıldızı, kapı çalan."],
+      ["Gizem", "Türkçe", "Sır, çözülmesi merak edilen incelik."],
+      ["Koray", "Türkçe", "Kor ateş, köz; aydınlık."],
+      ["Sibel", "Yunanca", "Buğday başağı; bereket."],
+      ["Oğuz", "Türkçe", "Sağlam, güçlü, Türk boylarının ortak adı."],
+      ["İdil", "Türkçe", "İdil Nehri'nden gelen; duru ve hoş."],
+      ["Furkan", "Arapça", "Doğruyu yanlıştan ayıran ölçüt."],
+      ["Duygu", "Türkçe", "His, sezgi, iç dünya."],
+      ["Halil", "Arapça", "Samimi dost, sevgili."],
+      ["Merve", "Arapça", "Mekke'de Safa ile Merve tepelerinden biri."],
+      ["Berk", "Türkçe", "Sağlam, sert, dayanıklı."],
+      ["Şeyma", "Arapça", "Benli, vücudunda iz taşıyan."],
+      ["Gökhan", "Türkçe", "Göklerin hakanı, yüce lider."],
+      ["Tuğba", "Arapça", "Cennetteki en güzel ağaç; esenlik."],
+      ["Enes", "Arapça", "Dostluk, yakınlık, ünsiyet."],
+      ["Bahar", "Farsça", "Yeniden doğuş mevsimi; canlılık."],
+      ["Uğur", "Türkçe", "Bereket, şans, iyilik."],
+      ["Besna", "Bölgesel", "Kıymetli, seçkin ve sevilen anlamında kullanılan ad."],
+      ["Hazar", "Türkçe / Farsça", "Barış, huzur, uzlaşma."],
+      ["Çağla", "Türkçe", "Badem veya kayısının ham, taze meyvesi."],
+      ["Arslan", "Türkçe", "Güç, cesaret ve asalet simgesi."],
+      ["Nil", "Arapça / Yunanca", "Bereketli nehir; akıcılık."],
+      ["Doğan", "Türkçe", "Şahin soyundan gelen; atılgan."],
+      ["Sevgi", "Türkçe", "Derin bağlılık ve şefkat."],
+      ["Yasin", "Arapça", "Kur'an-ı Kerim'de bir sure adı."],
+      ["Zehra", "Arapça", "Beyaz, parlak, çiçek yüzlü."],
+      ["Kaya", "Türkçe", "Sarsılmaz, dayanıklı, güçlü."],
+      ["Sude", "Farsça", "Sürülmüş, işlenmiş; arı."],
+      ["Ege", "Türkçe / Yunanca", "Batı Anadolu kıyıları; enginlik."],
+      ["Lale", "Farsça", "Zarafet ve bahar simgesi çiçek."],
+      ["Rüzgar", "Türkçe", "Hava akımı; özgürlük ve hareket."],
+      ["İnci", "Türkçe", "İstiridye içinde oluşan değerli taş."],
+      ["Mete", "Türkçe", "Büyük Hun hükümdarı; cesaret."],
+      ["Hande", "Farsça", "Gülüş, neşe, güler yüz."],
+      ["Demir", "Türkçe", "Sağlamlık ve kararlılık."],
+      ["Aylin", "Türkçe", "Ay halısı, ay ışığı çevresi."],
+      ["Batuhan", "Türkçe", "Güçlü ve kararlı han."],
+      ["Çınar", "Farsça", "Uzun ömürlü, ulu ağaç."],
+      ["Miray", "Türkçe", "Ay gibi parlayan, yol gösteren."],
+      ["Kuzey", "Türkçe", "Kutup yönü; netlik ve kararlılık."],
+      ["Asya", "Yunanca", "Güneşin doğduğu yön; genişlik."],
+      ["Efe", "Türkçe", "Ege yöresinde yiğit, sözü geçen kişi."],
+      ["Beren", "Türkçe / Farsça", "Güçlü, akıllı, seçkin."],
+      ["Doruk", "Türkçe", "Zirve, en yüksek nokta."],
+      ["Aden", "İbranice / Arapça", "Cennet bahçesi, huzur yeri."],
+      ["Alp", "Türkçe", "Kahraman, yiğit, cesur."],
+      ["Yaren", "Farsça", "Sırdaş, yakın dost, arkadaş."],
+      ["Emirhan", "Türkçe / Arapça", "Buyuran hükümdar, lider."],
+      ["Zümra", "Arapça", "Güzel, bilgili ve akıllı kadın."],
+      ["Rıza", "Arapça", "Razı olma, gönül hoşluğu."],
+      ["Melek", "Arapça", "Saf, temiz, iyilik simgesi."],
+      ["Kamil", "Arapça", "Eksiksiz, olgun, tam."],
+      ["Leyla", "Arapça", "Gece, karanlıkta parlayan."],
+      ["Faruk", "Arapça", "Hak ile batılı ayıran."],
+      ["Gül", "Farsça", "Güzellik ve sevgi simgesi."],
+      ["Şahin", "Farsça", "Keskin bakışlı yırtıcı kuş; çeviklik."],
+      ["Nermin", "Farsça", "Yumuşak, narin, zarif."],
+      ["Cihan", "Farsça", "Dünya, alem, evren."],
+      ["Sevim", "Türkçe", "Sevecen, hoş, cana yakın."],
+      ["Hüseyin", "Arapça", "Küçük Hasan; güzel ve hoş."],
+      ["Mine", "Farsça", "Mavi mine çiçeği; zarafet."],
+      ["Süleyman", "İbranice / Arapça", "Barış ve esenlik içinde yaşayan."],
+      ["Canan", "Farsça", "Sevgili, gönül verilen."],
+      ["İsmail", "İbranice / Arapça", "Sabırlı ve teslimiyet sahibi."],
+      ["Şule", "Arapça", "Alev, parıltı, ışık."],
+      ["Bekir", "Arapça", "Sabah erkenden kalkan, atak."],
+      ["Nazan", "Farsça", "Nazlı, işveli, zarif."],
+      ["Tamer", "Türkçe", "Tam, eksiksiz, becerikli."],
+      ["Figen", "Farsça", "Yaralayan, inciten; derin iz bırakan."],
+      ["Erdem", "Türkçe", "Ahlaki üstünlük, fazilet."],
+      ["Filiz", "Türkçe", "Yeni süren dal, taze başlangıç."],
+      ["Harun", "İbranice / Arapça", "Dağlı, yüksek yerden gelen."],
+      ["Saadet", "Arapça", "Mutluluk, esenlik, kutluluk."],
+      ["Kubilay", "Moğolca / Türkçe", "Büyük, ulu hükümdar."],
+      ["Nurten", "Türkçe / Arapça", "Nurlu tenli, aydınlık yüzlü."],
+      ["Selçuk", "Türkçe", "Küçük sel, coşkun akıntı."],
+      ["Türkan", "Türkçe", "Kraliçe, Türk kadını."],
+      ["Veli", "Arapça", "Dost, koruyucu, ermiş."],
+      ["Gülşen", "Farsça", "Gül bahçesi, neşeli yer."],
+      ["Ziya", "Arapça", "Işık, aydınlık, parlaklık."],
+      ["Aysun", "Türkçe", "Ay kadar güzel ve duru."],
+      ["Rauf", "Arapça", "Esirgeyen, merhametli."],
+      ["Ümit", "Farsça", "Beklenti, güven, umut."],
+      ["Sema", "Arapça", "Gökyüzü, yücelik."],
+      ["İbrahim", "İbranice / Arapça", "Halkların babası, güvenilir önder."],
+      ["Berna", "Yunanca / Türkçe", "Genç, taze; yol gösteren."],
+      ["Adnan", "Arapça", "Yerleşik, köklü."],
+      ["Gülay", "Türkçe", "Ay gibi aydınlık ve güler yüzlü."],
+      ["Savaş", "Türkçe", "Mücadele, azim."],
+      ["Hacer", "Arapça", "Göç eden, sağlam duran."],
+      ["Necdet", "Arapça", "Kahramanlık, yiğitlik."],
+      ["Şenay", "Türkçe", "Neşeli ve aydınlık ay."],
+      ["Tufan", "Arapça", "Büyük coşku, taşkın."],
+      ["Aysel", "Türkçe", "Ay seli, ışığın akışı."],
+      ["Cengiz", "Moğolca / Türkçe", "Güçlü, sert, hükümdar."],
+      ["Necla", "Arapça", "Soylu, iyi huylu çocuk."],
+      ["Orhan", "Türkçe", "Şehirlerin hakimi, ulu han."],
+      ["Serap", "Arapça", "Uzakta beliren görüntü; hayal."],
+      ["Yavuz", "Türkçe", "Sert, yaman, sözü geçen."],
+      ["Zülfikar", "Arapça", "İki ağızlı, efsanevi kılıç."],
+      ["Gönül", "Türkçe", "Sevgi ve duyguların yurdu."],
+      ["Bilal", "Arapça", "Su gibi ferahlatıcı, taze."],
+      ["Ahu", "Farsça", "Ceylan, zarif ve ürkek güzel."],
+      ["Kenan", "İbranice / Arapça", "Alçak yer, bereketli vadi."],
+      ["Ferah", "Arapça", "Genişlik, aydınlık, neşe."],
+      ["Melih", "Arapça", "Sevimli, şirin, güzel."],
+      ["Can", "Farsça", "Ruh, hayat, öz."],
+      ["Derya", "Farsça", "Uçsuz bucaksız deniz."],
+      ["Ercan", "Türkçe / Farsça", "Yiğit can, değerli yürek."],
+      ["Gülten", "Türkçe / Farsça", "Gül tenli, nazik."],
+      ["Hakkı", "Arapça", "Gerçeğe bağlı, adil."],
+      ["Işıl", "Türkçe", "Parıltı, ışık, aydınlık."],
+      ["Jale", "Farsça", "Sabah çiyi, tazelik."],
+      ["Kıvanç", "Türkçe", "Övünç, gurur, sevinç."],
+      ["Leman", "Arapça", "Parlama, ışıltı."],
+      ["Mahmut", "Arapça", "Övülmeye layık."],
+      ["Neşe", "Türkçe", "Sevinç, canlılık."],
+      ["Okan", "Türkçe", "Anlayışlı, bilgili, önder."],
+      ["Pınar", "Türkçe", "Kaynak su, berraklık."],
+      ["Remzi", "Arapça", "Simge, işaret, remz."],
+      ["Sevda", "Arapça", "Derin aşk, tutku."],
+      ["Taner", "Türkçe", "Şafak gibi aydınlık yiğit."],
+      ["Ufuk", "Arapça", "Görüş sınırı, geniş bakış."],
+      ["Vildan", "Arapça", "Yeni doğmuş çocuklar."],
+      ["Yıldız", "Türkçe", "Gökyüzündeki ışık kaynağı."],
+      ["Zafer", "Arapça", "Başarı, üstünlük, galibiyet."]
+    ];
+
+    const KEY = "yasam_isimler_v3";
+    const ekstra = JSON.parse(localStorage.getItem(KEY) || "[]");
+    const tumu = [...ekstra.map(x => [x.ad, x.koken, x.anlam]), ...ISIMLER];
+
+    const input = document.getElementById("isimBul");
+    const sayac = document.getElementById("sayac");
+    const ozet = document.getElementById("eslesenOzet");
+    const liste = document.getElementById("liste");
+
+    function ciz() {
+      const q = input.value.trim().toLocaleLowerCase("tr");
+      const filt = tumu.filter(([ad, koken, anlam]) =>
+        !q || ad.toLocaleLowerCase("tr").includes(q) || anlam.toLocaleLowerCase("tr").includes(q)
+      );
+
+      sayac.textContent = `Toplam ${tumu.length} isim kayıtlı${q ? ` • ${filt.length} sonuç gösteriliyor` : ""}`;
+
+      if (q && filt.length) {
+        ozet.style.display = "block";
+        ozet.innerHTML = filt.slice(0, 5).map(([ad, koken, anlam]) =>
+          `<div><strong>${ad}</strong> (${koken || "Köken belirtilmemiş"}): ${anlam}</div>`
+        ).join("");
+      } else if (q) {
+        ozet.style.display = "block";
+        ozet.textContent = `"${input.value.trim()}" için kayıt bulunamadı. Alttaki formdan ekleyebilirsiniz.`;
+      } else {
+        ozet.style.display = "none";
+      }
+
+      liste.innerHTML = filt.map(([ad, koken, anlam]) => `
+        <article class="kart">
+          <h3>${ad}</h3>
+          <div class="meta">Köken: ${koken || "Belirtilmemiş"}</div>
+          <p style="margin:0;color:#e2e8f0;font-size:0.93rem;">${anlam}</p>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("ekleForm").onsubmit = e => {
+      e.preventDefault();
+      ekstra.unshift({
+        ad: document.getElementById("yAd").value.trim(),
+        koken: document.getElementById("yKoken").value.trim(),
+        anlam: document.getElementById("yAnlam").value.trim()
+      });
+      localStorage.setItem(KEY, JSON.stringify(ekstra));
+      location.reload();
+    };
+    input.oninput = ciz;
+    ciz();
+  </script>
+  <script src="ortak.js"></script>
+</body>
+</html>
