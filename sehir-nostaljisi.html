@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Şehir Nostaljisi - Yaşamın İçinden</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .wrap { max-width: 1020px; margin: 20px auto; padding: 0 14px; }
+    .filtre-panel {
+      background: #0f172a; border: 1px solid #334155; border-radius: 14px;
+      padding: 14px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    }
+    .filtre-panel input {
+      flex: 1 1 240px; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid #334155; background: #1e293b; color: #f8fafc;
+    }
+    .yildiz-filtre { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .yildiz-filtre span { font-size: 0.88rem; color: #bae6fd; margin-right: 4px; font-weight: 600; }
+    .filtre-yildiz-btn, .filtre-sifirla {
+      border: 1px solid #334155; background: #1e293b; color: #94a3b8;
+      border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 0.95rem; width: auto;
+    }
+    .filtre-yildiz-btn.aktif { background: #1d4ed8; color: #facc15; border-color: #60a5fa; font-weight: 700; }
+    .kart {
+      background: #1e293b; border: 1px solid #334155; border-radius: 14px;
+      overflow: hidden; margin-bottom: 16px;
+    }
+    .kart-foto { width: 100%; height: 220px; object-fit: cover; display: block; background: #0f172a; }
+    .kart-govde { padding: 16px; }
+    .kart-govde h3 { margin: 0 0 6px; color: #38bdf8; }
+    .yil { font-size: 0.84rem; color: #94a3b8; margin-bottom: 8px; }
+    .kart-puan { display: flex; align-items: center; gap: 4px; margin-top: 12px; }
+    .kart-puan span { font-size: 0.84rem; color: #cbd5e1; margin-right: 4px; }
+    .puan-btn {
+      background: none; border: none; font-size: 1.35rem; cursor: pointer;
+      color: #475569; padding: 0 2px; width: auto;
+    }
+    .puan-btn.aktif { color: #facc15; }
+    .ani-form {
+      display: grid; gap: 8px; background: #0f172a; padding: 16px;
+      border-radius: 14px; border: 1px solid #38bdf8; margin-top: 22px;
+    }
+    .ani-form input, .ani-form textarea, .ani-form select {
+      padding: 10px 12px; border-radius: 8px; border: 1px solid #334155;
+      background: #1e293b; color: #f8fafc;
+    }
+    .ani-form button {
+      padding: 11px; border-radius: 8px; border: none;
+      background: #16a34a; color: #fff; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏛️ Şehir Nostaljisi</h1>
+    <p><a href="index.html">← Ana Sayfaya Dön</a></p>
+  </header>
+
+  <main class="wrap">
+    <section class="filtre-panel">
+      <input id="araInput" type="search" placeholder="Şehir, semt veya anı ara...">
+      <div class="yildiz-filtre" id="yildizFiltre">
+        <span>Beğeni Filtresi:</span>
+      </div>
+    </section>
+
+    <div id="liste"></div>
+
+    <form id="aniForm" class="ani-form">
+      <strong style="color:#bbf7d0;font-size:1.02rem;">Kendi şehrinizi ve bir anınızı eklemek ister misiniz?</strong>
+      <input id="aSehir" required placeholder="Şehriniz (ör. İzmir, Ankara, Şırnak)">
+      <input id="aYil" placeholder="Yıl veya dönem (ör. 1990'lar)">
+      <select id="aPuan">
+        <option value="5">★★★★★ (5 Yıldız)</option>
+        <option value="4">★★★★☆ (4 Yıldız)</option>
+        <option value="3">★★★☆☆ (3 Yıldız)</option>
+        <option value="2">★★☆☆☆ (2 Yıldız)</option>
+        <option value="1">★☆☆☆☆ (1 Yıldız)</option>
+      </select>
+      <textarea id="aMetin" rows="3" required placeholder="Bu şehirle ilgili bir anınızı yazın..."></textarea>
+      <button type="submit">Şehri ve Anıyı Kaydet</button>
+    </form>
+  </main>
+
+  <footer>© 2026 Yaşamın İçinden</footer>
+  <script>
+    const KEY = "yasam_nostalji_v2";
+    const VARSAYILAN = [
+      {
+        id: "nos-1",
+        sehir: "İzmir — Kemeraltı & Konak Hattı",
+        yil: "Eski Günler",
+        puan: 5,
+        foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Kemeralti_Izmir.jpg",
+        metin: "Pasaj aralarındaki sahaflar, bakırcılar çarşısı ve akşamüstü vapur iskelelerindeki kalabalık, kentin en canlı hafızasını oluşturur."
+      },
+      {
+        id: "nos-2",
+        sehir: "İzmir — Karabağlar & Çevre Mahalleler",
+        yil: "Mahalle Kültürü",
+        puan: 5,
+        foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Izmir_Clock_Tower_2013.jpg",
+        metin: "Yaz akşamları apartman önlerinde kurulan sohbetler, mahalle fırınlarından çıkan sıcak ekmek ve çocukluk oyunları."
+      },
+      {
+        id: "nos-3",
+        sehir: "Anadolu — Şehirlerarası Otobüs Terminalleri",
+        yil: "Yolculuk Defteri",
+        puan: 4,
+        foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Ankara_Castle.jpg",
+        metin: "Gece yarısı mola tesislerinde içilen çaylar, bagaj fişleri ve memlekete varış heyecanı."
+      }
+    ];
+
+    let durum = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (!durum || !Array.isArray(durum.kayitlar)) {
+      durum = { kayitlar: VARSAYILAN, puanlar: {} };
+    }
+    let seciliYildiz = 0;
+
+    function gorselUret(baslik, alt) {
+      const c = document.createElement("canvas");
+      c.width = 900;
+      c.height = 380;
+      const ctx = c.getContext("2d");
+      const hash = [...(baslik + alt)].reduce((a, ch) => a + ch.charCodeAt(0), 0);
+      const palet = [
+        ["#0f172a", "#1d4ed8", "#bae6fd"],
+        ["#1e1b4b", "#0284c7", "#e0f2fe"],
+        ["#111827", "#0f766e", "#99f6e4"],
+        ["#1f2937", "#b45309", "#fde68a"]
+      ][hash % 4];
+      const grad = ctx.createLinearGradient(0, 0, c.width, c.height);
+      grad.addColorStop(0, palet[0]);
+      grad.addColorStop(1, palet[1]);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      ctx.beginPath();
+      ctx.arc(760, 70, 150, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = palet[2];
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText("🏛️ ŞEHİR NOSTALJİSİ", 36, 62);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 40px sans-serif";
+      ctx.fillText(baslik.slice(0, 40), 36, 175);
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "italic 24px sans-serif";
+      ctx.fillText(alt || "Hatıra Defteri", 36, 235);
+
+      return c.toDataURL("image/png");
+    }
+
+    function filtreCubuguKur() {
+      const wrap = document.getElementById("yildizFiltre");
+      wrap.innerHTML = "<span>Beğeni Filtresi:</span>";
+      for (let s = 1; s <= 5; s++) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "filtre-yildiz-btn" + (seciliYildiz === s ? " aktif" : "");
+        b.textContent = "★".repeat(s) + ` (${s})`;
+        b.onclick = () => {
+          seciliYildiz = seciliYildiz === s ? 0 : s;
+          filtreCubuguKur();
+          ciz();
+        };
+        wrap.appendChild(b);
+      }
+      if (seciliYildiz > 0) {
+        const sifirla = document.createElement("button");
+        sifirla.type = "button";
+        sifirla.className = "filtre-sifirla";
+        sifirla.textContent = "Tümü";
+        sifirla.onclick = () => {
+          seciliYildiz = 0;
+          filtreCubuguKur();
+          ciz();
+        };
+        wrap.appendChild(sifirla);
+      }
+    }
+
+    function ciz() {
+      const q = document.getElementById("araInput").value.trim().toLocaleLowerCase("tr");
+      const liste = document.getElementById("liste");
+      liste.innerHTML = "";
+
+      const filt = durum.kayitlar.filter(k => {
+        const puan = durum.puanlar[k.id] ?? k.puan ?? 0;
+        const yildizUygun = seciliYildiz === 0 || puan === seciliYildiz;
+        const metinUygun = !q ||
+          k.sehir.toLocaleLowerCase("tr").includes(q) ||
+          k.metin.toLocaleLowerCase("tr").includes(q) ||
+          (k.yil || "").toLocaleLowerCase("tr").includes(q);
+        return yildizUygun && metinUygun;
+      });
+
+      if (!filt.length) {
+        liste.innerHTML = `<div class="kart"><div class="kart-govde"><p style="margin:0;color:#cbd5e1;">Bu filtreyle eşleşen şehir anısı bulunamadı.</p></div></div>`;
+        return;
+      }
+
+      filt.forEach(k => {
+        const puan = durum.puanlar[k.id] ?? k.puan ?? 0;
+        const kart = document.createElement("article");
+        kart.className = "kart";
+
+        const img = document.createElement("img");
+        img.className = "kart-foto";
+        img.src = k.foto || gorselUret(k.sehir, k.yil);
+        img.alt = k.sehir;
+        img.loading = "lazy";
+        img.onerror = () => { img.src = gorselUret(k.sehir, k.yil); };
+
+        const govde = document.createElement("div");
+        govde.className = "kart-govde";
+        govde.innerHTML = `
+          <h3>${k.sehir}</h3>
+          <div class="yil">${k.yil || "Hatıra"}</div>
+          <p style="margin:0;color:#e2e8f0;line-height:1.65;">${k.metin}</p>
+        `;
+
+        const puanDiv = document.createElement("div");
+        puanDiv.className = "kart-puan";
+        puanDiv.innerHTML = "<span>Puanınız:</span>";
+        for (let s = 1; s <= 5; s++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "puan-btn" + (s <= puan ? " aktif" : "");
+          btn.textContent = "★";
+          btn.onclick = () => {
+            durum.puanlar[k.id] = s;
+            localStorage.setItem(KEY, JSON.stringify(durum));
+            ciz();
+          };
+          puanDiv.appendChild(btn);
+        }
+
+        govde.appendChild(puanDiv);
+        kart.append(img, govde);
+        liste.appendChild(kart);
+      });
+    }
+
+    document.getElementById("aniForm").onsubmit = e => {
+      e.preventDefault();
+      const sehir = document.getElementById("aSehir").value.trim();
+      const yil = document.getElementById("aYil").value.trim() || "Paylaşılan Anı";
+      const puan = Number(document.getElementById("aPuan").value) || 5;
+      const metin = document.getElementById("aMetin").value.trim();
+      const id = "nos-" + Date.now();
+
+      durum.kayitlar.unshift({ id, sehir, yil, puan, foto: gorselUret(sehir, yil), metin });
+      durum.puanlar[id] = puan;
+      localStorage.setItem(KEY, JSON.stringify(durum));
+      e.target.reset();
+      ciz();
+    };
+
+    document.getElementById("araInput").oninput = ciz;
+    filtreCubuguKur();
+    ciz();
+  </script>
+  <script src="ortak.js"></script>
+</body>
+</html>
