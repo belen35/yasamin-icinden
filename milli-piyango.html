@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Milli Piyango Sonuçları - Yaşamın İçinden</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .wrap { max-width: 1060px; margin: 20px auto; padding: 0 14px; }
+    .ozet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .ozet-kutu { background: #0f172a; border: 1px solid #38bdf8; border-radius: 14px; padding: 14px; }
+    .ozet-kutu small { color: #94a3b8; display: block; margin-bottom: 4px; }
+    .ozet-kutu strong { color: #bae6fd; font-size: 1.25rem; }
+    .sorgu-kutu { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 16px; margin-bottom: 18px; }
+    .sorgu-satir { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .sorgu-satir input { flex: 1 1 240px; padding: 11px 14px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-size: 1.05rem; letter-spacing: 2px; }
+    .sorgu-satir button { padding: 11px 18px; border-radius: 10px; border: none; background: #0284c7; color: #fff; font-weight: 700; cursor: pointer; width: auto; }
+    .sorgu-sonuc { margin-top: 12px; padding: 12px 14px; border-radius: 10px; display: none; line-height: 1.6; }
+    .sorgu-sonuc.kazandi { display: block; background: #064e3b; border: 1px solid #34d399; color: #ecfdf5; }
+    .sorgu-sonuc.yok { display: block; background: #172554; border: 1px solid #60a5fa; color: #e0f2fe; }
+    .filtre-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filtre-bar input { flex: 1 1 240px; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; }
+    .kat-btn { padding: 8px 12px; border-radius: 999px; border: 1px solid #334155; background: #0f172a; color: #cbd5e1; cursor: pointer; font-size: 0.85rem; width: auto; }
+    .kat-btn.aktif { background: #1d4ed8; color: #fff; border-color: #60a5fa; font-weight: 700; }
+    .grup { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .grup-ust { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .grup-ust h3 { margin: 0; color: #38bdf8; font-size: 1.05rem; }
+    .kopya-btn { padding: 6px 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #e2e8f0; cursor: pointer; font-size: 0.8rem; width: auto; }
+    .num-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .num { background: #0f172a; border: 1px solid #334155; color: #f8fafc; padding: 6px 10px; border-radius: 8px; font-family: monospace; font-size: 0.96rem; }
+    .num.buyuk { background: #1d4ed8; border-color: #93c5fd; font-weight: 700; font-size: 1.15rem; }
+    .not { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #0f172a; border-left: 4px solid #f59e0b; color: #fde68a; font-size: 0.9rem; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎟️ Milli Piyango Kazanan Numaralar</h1>
+    <p><a href="index.html">← Ana Sayfaya Dön</a></p>
+  </header>
+
+  <main class="wrap">
+    <section class="ozet-grid">
+      <div class="ozet-kutu">
+        <small>Çekiliş Tarihi / No</small>
+        <strong>31.12.2026 • #143</strong>
+      </div>
+      <div class="ozet-kutu">
+        <small>Büyük İkramiye (1 Milyar TL)</small>
+        <strong>3647539</strong>
+      </div>
+      <div class="ozet-kutu">
+        <small>Amorti Rakamları</small>
+        <strong>4 ve 5</strong>
+      </div>
+      <div class="ozet-kutu">
+        <small>Teselli İkramiyesi</small>
+        <strong>1.000.000 TL</strong>
+      </div>
+    </section>
+
+    <section class="sorgu-kutu">
+      <strong style="color:#bae6fd;">Bilet Numarası Sorgula</strong>
+      <div class="sorgu-satir">
+        <input id="biletInput" type="text" inputmode="numeric" maxlength="7" placeholder="7 haneli bilet no (ör. 3647539)">
+        <button id="sorguBtn" type="button">Sorgula</button>
+      </div>
+      <div id="sorguSonuc" class="sorgu-sonuc"></div>
+    </section>
+
+    <div class="filtre-bar">
+      <input id="araInput" type="search" placeholder="Listede numara veya tutar ara...">
+      <button type="button" class="kat-btn aktif" data-kat="TUMU">Tümü</button>
+      <button type="button" class="kat-btn" data-kat="buyuk">Büyük &amp; Teselli</button>
+      <button type="button" class="kat-btn" data-kat="yuksek">2.5M / 1.5M / 150K</button>
+      <button type="button" class="kat-btn" data-kat="orta">75K / 40K / 15K</button>
+      <button type="button" class="kat-btn" data-kat="son">Son 5-2 Rakam</button>
+    </div>
+
+    <div id="listeAlani"></div>
+
+    <div class="not">
+      Not: Bu listede 31 Aralık 2026 Yılbaşı Özel Çekilişi için basına yansıyan kategoriler yer alır; tüm 7 haneli biletlerin resmi doğrulaması için Milli Piyango Online / e-Devlet ekranını kontrol edin.
+    </div>
+  </main>
+
+  <footer>© 2026 Yaşamın İçinden</footer>
+
+  <script>
+    const SONUCLAR = [
+      {
+        id: "buyuk-ikramiye",
+        grup: "buyuk",
+        baslik: "1.000.000.000 TL — Büyük İkramiye (Tam Numara)",
+        hane: 7,
+        tutar: "1.000.000.000 TL",
+        buyuk: true,
+        numaralar: ["3647539"]
+      },
+      {
+        id: "amorti",
+        grup: "buyuk",
+        baslik: "Amorti Rakamları (Son 1 Rakam)",
+        hane: 1,
+        tutar: "Amorti",
+        numaralar: ["4", "5"]
+      },
+      {
+        id: "teselli",
+        grup: "buyuk",
+        baslik: "1.000.000 TL — Teselli İkramiyesi (Açıklanan Kısım)",
+        hane: 7,
+        tutar: "1.000.000 TL",
+        numaralar: [
+          "0647539","1647539","2647539","3047539","3147539","3247539","3347539","3447539",
+          "3547539","3607539","3617539","3627539","3637539","3640539","3641539","3642539",
+          "3643539","3644539","3645539","3646539","3647039","3647139","3647239","3647339",
+          "3647439","3647509","3647519","3647529"
+        ]
+      },
+      {
+        id: "2-5m",
+        grup: "yuksek",
+        baslik: "2.500.000 TL Kazanan Numaralar",
+        hane: 7,
+        tutar: "2.500.000 TL",
+        numaralar: [
+          "0634283","0850435","1223715","1342586","3065049","3592828","4173869","4254340",
+          "4290855","4601550","5350786","5537965","6771067","6933850","7224044","7401144",
+          "7784439","8003918","8834980","9993972"
+        ]
+      },
+      {
+        id: "1-5m",
+        grup: "yuksek",
+        baslik: "1.500.000 TL Kazanan Numaralar",
+        hane: 7,
+        tutar: "1.500.000 TL",
+        numaralar: [
+          "0289477","0493923","0991818","1263398","1790431","1817033","2198833","2267293",
+          "2397393","2953786","2991525","3031850","3425806","3559729","4396458","4415727",
+          "4998516","5395190","6188110","6271294","6620514","6829111","7365943","7442882",
+          "7852804","8283538","8515500","8901915"
+        ]
+      },
+      {
+        id: "150k",
+        grup: "yuksek",
+        baslik: "150.000 TL Kazanan Numaralar (Açıklanan Kısım)",
+        hane: 7,
+        tutar: "150.000 TL",
+        numaralar: [
+          "0066142","0085919","0176112","0677633","0779929","0959418","1114455","1199880",
+          "1217932","1298664","1355761","1447558","1470586","1693635","1735384","1889094",
+          "1982221","2094924","2279699","2379982","2842635","2856956","2900899","3252219",
+          "3257619","3511603","3556668","3629966","3664955","4158097","4206611","4312386",
+          "4525700","4569485","4697274","4709113","4765992","4981600","5110898","5156795",
+          "5843579","6341519","6343309","6460788","6573731","6590295","6880808","6899223",
+          "6922686","7118295","7286699","7689149","7762540","7772478","7779848","7922944",
+          "8247875","8266028","8362947","8447946","8827505","9001937","9106588","9171746",
+          "9319445","9432198","9860488","9954741"
+        ]
+      },
+      {
+        id: "75k",
+        grup: "orta",
+        baslik: "75.000 TL Kazanan Numaralar (Açıklanan Kısım)",
+        hane: 7,
+        tutar: "75.000 TL",
+        numaralar: [
+          "0004243","0139001","0144698","0195459","0307639","0466697","0644693","0796727",
+          "0868451","0898734","0932727","0954932","1002273","1065276","1080444","1103988",
+          "1149492","1287232","1439976","1481184","1528774","1712803","1837349","2011544",
+          "2059679","2108767","2267413","2337014"
+        ]
+      },
+      {
+        id: "40k",
+        grup: "orta",
+        baslik: "40.000 TL Kazanan Numaralar (Açıklanan Kısım)",
+        hane: 7,
+        tutar: "40.000 TL",
+        numaralar: [
+          "0062260","0214682","0234126","0479314","0507289","0511465","0528297","0644346",
+          "0661398","0663069","0791762","0806187","0810097","0846549","0858557","1138411",
+          "1183825","1270498","1274477","1289807","2932517","3135801","3179268","3268513",
+          "3295681","3321296","3356839","3404159","3604408","3618658","3655358","3700525",
+          "3847775","3922813","4026586","4127607","4199604","4217224","4222586","4293605",
+          "4306291","4316897","4342262","4494906","4502728","4528791","4536190","4567206",
+          "4641199","4688818","4741411","4743582","4878057","5066712","5077650","5092706",
+          "5107926","5121185","5129298","5146748","5231964","5284103","5455498","5507833",
+          "5534166","5596542","5635823","5734997","5748842","5769000","5776495","5834516",
+          "5835997","5850554","5868899","5876523","7503225","7592682","7616959","7683483",
+          "7705057","7771247","7847725","7859765","7892321","7935539","7968101","8006824",
+          "8048146","8141985","8147185","8147488"
+        ]
+      },
+      {
+        id: "15k",
+        grup: "orta",
+        baslik: "15.000 TL — Son 6 Rakam (Açıklanan Kısım)",
+        hane: 6,
+        tutar: "15.000 TL",
+        numaralar: [
+          "012553","015066","028285","031964","055854","060429","090878","109568",
+          "136828","192217","197518","200388","236777","246072","261101","274268",
+          "660124","671172","678392","679153","692653","695141","704893","742472",
+          "742775","760889","762529","767131","770879","780570","786561","791840",
+          "797753","811431","823060","833552","833817","845799","865671","868828",
+          "875586","889048","904504","926917","953956","969029","971126","972198",
+          "972613","975567","979147","994865"
+        ]
+      },
+      {
+        id: "10k",
+        grup: "son",
+        baslik: "10.000 TL — Son 5 Rakam",
+        hane: 5,
+        tutar: "10.000 TL",
+        numaralar: [
+          "00023","00958","03116","08058","11493","13725","14285","15629","20006","20618",
+          "25051","26041","26228","26295","27723","29449","31161","31588","32200","34447",
+          "36273","39020","39089","39404","41504","43808","45268","45558","45569","48835",
+          "52159","52601","53130","54744","55137","55644","56290","56383","56773","57070",
+          "57196","57681","59700","65211","65897","66253","71796","71941","74510","75582",
+          "76007","77274","78288","82174","82796","83711","88188","88304","88412","92244"
+        ]
+      },
+      {
+        id: "6k",
+        grup: "son",
+        baslik: "6.000 TL — Son 4 Rakam",
+        hane: 4,
+        tutar: "6.000 TL",
+        numaralar: [
+          "0093","0278","0590","1377","1453","1465","2014","2180","2187","2224","2440","2561",
+          "2629","2706","2990","3124","3327","3394","3423","4403","4681","4812","4830","5108",
+          "5619","5751","6036","6102","7011","7651","7693","8262","8373","8771","8884","8951",
+          "9202","9257","9764","9843"
+        ]
+      },
+      {
+        id: "3k",
+        grup: "son",
+        baslik: "3.000 TL — Son 3 Rakam",
+        hane: 3,
+        tutar: "3.000 TL",
+        numaralar: [
+          "038","040","050","104","149","172","233","267","308","369","409","465","530","718",
+          "760","829","876","930","942","943"
+        ]
+      },
+      {
+        id: "2k",
+        grup: "son",
+        baslik: "2.000 TL — Son 2 Rakam",
+        hane: 2,
+        tutar: "2.000 TL",
+        numaralar: ["12","17","23","50","59","82","92"]
+      }
+    ];
+
+    let aktifGrup = "TUMU";
+    const listeAlani = document.getElementById("listeAlani");
+    const araInput = document.getElementById("araInput");
+
+    function listele() {
+      const q = araInput.value.trim();
+      const gruplar = SONUCLAR.filter(g => aktifGrup === "TUMU" || g.grup === aktifGrup);
+
+      listeAlani.innerHTML = gruplar.map(g => {
+        const eslesen = !q
+          ? g.numaralar
+          : g.numaralar.filter(n => n.includes(q) || g.tutar.toLocaleLowerCase("tr").includes(q.toLocaleLowerCase("tr")));
+        if (!eslesen.length) return "";
+        return `
+          <section class="grup">
+            <div class="grup-ust">
+              <h3>${g.baslik} (${eslesen.length})</h3>
+              <button type="button" class="kopya-btn" onclick="kopyala('${g.id}')">Kopyala</button>
+            </div>
+            <div class="num-grid">
+              ${eslesen.map(n => `<span class="num ${g.buyuk ? "buyuk" : ""}">${n}</span>`).join("")}
+            </div>
+          </section>
+        `;
+      }).join("") || `<div class="grup"><p style="margin:0;color:#94a3b8;">Aramanızla eşleşen numara bulunamadı.</p></div>`;
+    }
+
+    window.kopyala = function (id) {
+      const g = SONUCLAR.find(x => x.id === id);
+      if (!g) return;
+      navigator.clipboard?.writeText(g.numaralar.join(", "));
+    };
+
+    function sorgula() {
+      const raw = document.getElementById("biletInput").value.replace(/\D/g, "");
+      const kutu = document.getElementById("sorguSonuc");
+      if (!raw) {
+        kutu.className = "sorgu-sonuc yok";
+        kutu.textContent = "Lütfen geçerli bir bilet numarası girin.";
+        return;
+      }
+      const eslesmeler = [];
+      SONUCLAR.forEach(g => {
+        if (g.id === "amorti") {
+          if (g.numaralar.includes(raw.slice(-1))) eslesmeler.push("Amorti (son rakam eşleşti)");
+          return;
+        }
+        const parca = raw.slice(-g.hane);
+        if (raw.length >= g.hane && g.numaralar.includes(parca)) {
+          eslesmeler.push(`${g.tutar} (${parca})`);
+        }
+      });
+
+      if (eslesmeler.length) {
+        kutu.className = "sorgu-sonuc kazandi";
+        kutu.innerHTML = `<strong>Tebrikler! ${raw} için eşleşen kategori(ler):</strong><br>${eslesmeler.join(" • ")}`;
+      } else {
+        kutu.className = "sorgu-sonuc yok";
+        kutu.textContent = `${raw} için açıklanan bu listede eşleşme görünmedi (tam liste için resmi ekranı kontrol edin).`;
+      }
+    }
+
+    document.querySelectorAll(".kat-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".kat-btn").forEach(b => b.classList.remove("aktif"));
+        btn.classList.add("aktif");
+        aktifGrup = btn.dataset.kat;
+        listele();
+      };
+    });
+
+    document.getElementById("sorguBtn").onclick = sorgula;
+    document.getElementById("biletInput").onkeydown = e => { if (e.key === "Enter") sorgula(); };
+    araInput.oninput = listele;
+    listele();
+  </script>
+  <script src="ortak.js"></script>
+</body>
+</html>
