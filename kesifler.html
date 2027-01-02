@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İlginç Bilgiler, Deneyler ve Buluşlar - Yaşamın İçinden</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .wrap { max-width: 1060px; margin: 20px auto; padding: 0 14px; }
+    .ust-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .ust-bar input {
+      flex: 1 1 260px; padding: 11px 14px; border-radius: 10px;
+      border: 1px solid #334155; background: #1e293b; color: #f8fafc;
+    }
+    .sekmeler { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sekme-btn {
+      padding: 10px 14px; border-radius: 10px; border: 1px solid #334155;
+      background: #0f172a; color: #cbd5e1; cursor: pointer; font-weight: 600; width: auto;
+    }
+    .sekme-btn.aktif { background: #0284c7; color: #fff; border-color: #38bdf8; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .kart {
+      background: #1e293b; border: 1px solid #334155; border-radius: 14px;
+      padding: 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .rozet {
+      align-self: flex-start; font-size: 0.78rem; padding: 3px 9px;
+      border-radius: 999px; background: #0f172a; color: #bae6fd; border: 1px solid #38bdf8;
+    }
+    .kart h3 { margin: 0; color: #f8fafc; font-size: 1.08rem; }
+    .alt { font-size: 0.84rem; color: #94a3b8; }
+    .kart p { margin: 0; color: #e2e8f0; line-height: 1.6; font-size: 0.94rem; }
+    .adimlar { margin: 2px 0 0 18px; padding: 0; color: #cbd5e1; font-size: 0.9rem; line-height: 1.55; }
+    .ekle-form {
+      margin-top: 24px; background: #0f172a; border: 1px solid #38bdf8;
+      border-radius: 14px; padding: 16px; display: grid; gap: 10px;
+    }
+    .ekle-form input, .ekle-form select, .ekle-form textarea {
+      padding: 10px 12px; border-radius: 8px; border: 1px solid #334155;
+      background: #1e293b; color: #f8fafc;
+    }
+    .ekle-form button {
+      padding: 11px; border-radius: 8px; border: none;
+      background: #16a34a; color: #fff; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🔬 İlginç Bilgiler, Deneyler ve Buluşlar</h1>
+    <p><a href="index.html">← Ana Sayfaya Dön</a></p>
+  </header>
+
+  <main class="wrap">
+    <div class="ust-bar">
+      <input id="araInput" type="search" placeholder="Bilgi, deney, mucit veya konu ara...">
+      <div class="sekmeler" id="sekmeler">
+        <button type="button" class="sekme-btn aktif" data-tur="TUMU">Tümü</button>
+        <button type="button" class="sekme-btn" data-tur="Bilgi">İlginç Bilgiler</button>
+        <button type="button" class="sekme-btn" data-tur="Deney">Deneyler</button>
+        <button type="button" class="sekme-btn" data-tur="Buluş">Buluşlar</button>
+      </div>
+    </div>
+
+    <div id="liste" class="grid"></div>
+
+    <form id="ekleForm" class="ekle-form">
+      <strong style="color:#bae6fd;font-size:1.02rem;">Yeni Bilgi, Deney veya Buluş Ekle (Tarayıcıda Saklanır)</strong>
+      <select id="yTur">
+        <option value="Bilgi">İlginç Bilgi</option>
+        <option value="Deney">Deney</option>
+        <option value="Buluş">Buluş</option>
+      </select>
+      <input id="yBaslik" required placeholder="Başlık">
+      <input id="yMeta" placeholder="Kaynak / Dönem / Kişi (ör. Fizik, 1879)">
+      <textarea id="yOzet" rows="3" required placeholder="Kısa açıklama veya gözlem..."></textarea>
+      <button type="submit">Kaydet</button>
+    </form>
+  </main>
+
+  <footer>© 2026 Yaşamın İçinden</footer>
+
+  <script>
+    const VARSAYILAN = [
+      {
+        tur: "Bilgi",
+        baslik: "Ahtapotların Üç Kalbi ve Mavi Kanı",
+        meta: "Biyoloji • Deniz Yaşamı",
+        ozet: "Ahtapotlarda iki kalp kanı solungaçlara pompalar, üçüncü kalp vücuda dağıtır. Kanlarında demir yerine bakır taşıyan hemosiyanin bulunduğu için mavi renktedir."
+      },
+      {
+        tur: "Bilgi",
+        baslik: "Işığın Güneş'ten Dünya'ya Yolculuğu",
+        meta: "Astronomi • Fizik",
+        ozet: "Fotonlar Güneş'ten çıktıktan sonra Dünya'ya yaklaşık 8 dakika 20 saniyede ulaşır; ancak Güneş'in çekirdeğinde oluşan enerjinin yüzeye çıkması binlerce yıl sürebilir."
+      },
+      {
+        tur: "Deney",
+        baslik: "Sıcaklık Farkıyla Konveksiyon Akımı",
+        meta: "Evde Gözlem • Termodinamik",
+        ozet: "Isınan sıvı genleşip yoğunluğu azaldığı için yükselir, soğuyan sıvı alçalır; bu döngü kalorifer ve hava akımlarının temelidir.",
+        adimlar: [
+          "Şeffaf bir kaba oda sıcaklığında su koyup durulmasını bekleyin.",
+          "Kabın bir kenarının altına hafifçe sıcak kaynak yaklaştırın.",
+          "Bir damla gıda boyası ekleyerek renkli akımın yükselip kenardan döndüğünü izleyin."
+        ]
+      },
+      {
+        tur: "Deney",
+        baslik: "Yüzey Gerilimi ve Deterjan Etkisi",
+        meta: "Evde Gözlem • Kimya",
+        ozet: "Su molekülleri yüzeyde birbirini sıkıca tutar; yüzey aktif madde eklendiğinde bu bağ zayıflar.",
+        adimlar: [
+          "Geniş bir tabağa ince bir tabaka su dökün.",
+          "Üzerine karabiber veya tarçın serpin.",
+          "Sabunlu kürdan ucunu merkeze değdirip parçacıkların kenarlara kaçışını gözlemleyin."
+        ]
+      },
+      {
+        tur: "Buluş",
+        baslik: "Matbaa ve Hareketli Harf",
+        meta: "Johannes Gutenberg • 15. Yüzyıl",
+        ozet: "Değiştirilebilir metal harf kalıpları ve baskı presi, bilginin kopyalanma maliyetini dramatik biçimde düşürerek okuryazarlığı yaygınlaştırdı."
+      },
+      {
+        tur: "Buluş",
+        baslik: "Transistör ve Yarı İletkenler",
+        meta: "Bell Labs • 1947",
+        ozet: "Hantal vakum tüplerinin yerini alan transistörler, elektrik sinyallerini küçültüp hızlandırarak modern bilgisayarların ve telefonların temelini attı."
+      }
+    ];
+
+    const KEY = "yasam_kesifler_v1";
+    const ozel = JSON.parse(localStorage.getItem(KEY) || "[]");
+    const tumu = [...ozel, ...VARSAYILAN];
+
+    let aktifTur = "TUMU";
+    const liste = document.getElementById("liste");
+    const araInput = document.getElementById("araInput");
+
+    function ciz() {
+      const q = araInput.value.trim().toLocaleLowerCase("tr");
+      const filt = tumu.filter(k =>
+        (aktifTur === "TUMU" || k.tur === aktifTur) &&
+        (!q ||
+          k.baslik.toLocaleLowerCase("tr").includes(q) ||
+          k.ozet.toLocaleLowerCase("tr").includes(q) ||
+          (k.meta || "").toLocaleLowerCase("tr").includes(q))
+      );
+
+      liste.innerHTML = filt.length ? filt.map(k => `
+        <article class="kart">
+          <span class="rozet">${k.tur}</span>
+          <h3>${k.baslik}</h3>
+          <div class="alt">${k.meta || "Genel Kültür"}</div>
+          <p>${k.ozet}</p>
+          ${Array.isArray(k.adimlar) && k.adimlar.length
+            ? `<ol class="adimlar">${k.adimlar.map(a => `<li>${a}</li>`).join("")}</ol>`
+            : ""}
+        </article>
+      `).join("") : `<div class="kart"><p>Aramanızla eşleşen kayıt bulunamadı.</p></div>`;
+    }
+
+    document.querySelectorAll(".sekme-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".sekme-btn").forEach(b => b.classList.remove("aktif"));
+        btn.classList.add("aktif");
+        aktifTur = btn.dataset.tur;
+        ciz();
+      };
+    });
+
+    document.getElementById("ekleForm").onsubmit = e => {
+      e.preventDefault();
+      ozel.unshift({
+        tur: document.getElementById("yTur").value,
+        baslik: document.getElementById("yBaslik").value.trim(),
+        meta: document.getElementById("yMeta").value.trim() || "Kullanıcı Kaydı",
+        ozet: document.getElementById("yOzet").value.trim()
+      });
+      localStorage.setItem(KEY, JSON.stringify(ozel));
+      location.reload();
+    };
+
+    araInput.oninput = ciz;
+    ciz();
+  </script>
+  <script src="ortak.js"></script>
+</body>
+</html>
